@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temizlik Şirketi Yönetim Paneli / ERP</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --white:#fff;--bg:#f5f6fa;--border:#e8eaf0;--border2:#d0d4e0;
+  --text:#1a1d2e;--muted:#8890a8;--blue:#1a56db;--blue-light:#eff4ff;--blue-mid:#dbeafe;
+  --green:#0a7c4e;--green-light:#ecfdf5;--red:#c0392b;--red-light:#fef2f2;
+  --yellow:#92400e;--yellow-light:#fffbeb;--purple:#6d28d9;--purple-light:#f5f3ff;
+  --orange:#c2410c;--orange-light:#fff7ed;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.06);--shadow:0 4px 16px rgba(0,0,0,.07);--shadow-lg:0 12px 40px rgba(0,0,0,.12);
+  --radius:12px;--font-head:'Playfair Display',serif;--font-body:'Outfit',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:14px;min-height:100vh;}
+
+/* ══ LOGIN ══ */
+#loginScreen{display:flex;min-height:100vh;background:#0a0e1a;}
+.login-left{flex:1;background:linear-gradient(160deg,#0a0e1a 0%,#0f1729 50%,#111e3a 100%);display:flex;flex-direction:column;justify-content:center;padding:70px;position:relative;overflow:hidden;}
+.login-left::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(26,86,219,.12) 0%,transparent 70%);top:-100px;right:-100px;pointer-events:none;}
+.login-left::after{content:'';position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(99,102,241,.08) 0%,transparent 70%);bottom:-80px;left:-60px;pointer-events:none;}
+.login-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;}
+.login-brand{position:relative;z-index:1;}
+.login-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(26,86,219,.15);border:1px solid rgba(26,86,219,.3);border-radius:99px;padding:6px 14px;font-size:11px;font-weight:600;color:#93c5fd;letter-spacing:.08em;text-transform:uppercase;margin-bottom:28px;}
+.login-brand h1{font-family:var(--font-head);font-size:46px;color:#fff;line-height:1.1;margin-bottom:6px;letter-spacing:-.5px;}
+.login-brand h1 span{background:linear-gradient(90deg,#60a5fa,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.login-brand .erp-tag{font-size:13px;font-weight:600;color:#475569;letter-spacing:.15em;text-transform:uppercase;margin-bottom:28px;}
+.login-scenario{max-width:400px;border-left:2px solid rgba(26,86,219,.4);padding-left:20px;margin-bottom:48px;}
+.login-scenario p{font-size:15px;line-height:1.8;color:#94a3b8;font-style:italic;}
+.login-scenario .author{font-size:12px;color:#475569;margin-top:10px;font-style:normal;font-weight:500;}
+.login-features{display:flex;flex-direction:column;gap:10px;position:relative;z-index:1;}
+.login-feature{display:flex;align-items:center;gap:10px;color:#64748b;font-size:13px;}
+.login-feature .dot{width:6px;height:6px;background:#1a56db;border-radius:50%;flex-shrink:0;}
+.login-right{width:440px;display:flex;align-items:center;justify-content:center;padding:60px 52px;background:#0d1117;border-left:1px solid rgba(255,255,255,.06);}
+.login-form-wrap{width:100%;}
+.login-form-wrap h2{font-family:var(--font-head);font-size:26px;color:#f1f5f9;margin-bottom:4px;}
+.login-form-wrap .sub{color:#475569;font-size:13px;margin-bottom:32px;}
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:11px;font-weight:600;color:#475569;text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px;}
+.field input{width:100%;border:1.5px solid #1e293b;border-radius:10px;padding:12px 16px;font-family:var(--font-body);font-size:14px;color:#f1f5f9;background:#111827;outline:none;transition:border-color .2s,box-shadow .2s;}
+.field input::placeholder{color:#334155;}
+.field input:focus{border-color:#1a56db;box-shadow:0 0 0 3px rgba(26,86,219,.15);}
+.btn-login{width:100%;background:linear-gradient(135deg,#1a56db,#4f46e5);color:#fff;border:none;border-radius:10px;padding:14px;font-family:var(--font-head);font-size:15px;font-weight:600;cursor:pointer;margin-top:8px;transition:all .2s;box-shadow:0 4px 20px rgba(26,86,219,.4);}
+.btn-login:hover{transform:translateY(-1px);box-shadow:0 8px 28px rgba(26,86,219,.5);}
+.login-hint{margin-top:20px;padding:11px 15px;background:rgba(26,86,219,.1);border-radius:8px;font-size:12px;color:#60a5fa;border:1px solid rgba(26,86,219,.2);}
+.login-error{color:#f87171;font-size:12px;margin-top:10px;display:none;}
+
+/* ══ APP ══ */
+#app{display:none;}
+.topbar{background:var(--white);border-bottom:1px solid var(--border);height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:100;box-shadow:var(--shadow-sm);}
+.topbar-brand{display:flex;align-items:center;gap:10px;}
+.topbar-brand .mark{width:36px;height:36px;background:var(--blue);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;}
+.topbar-brand h2{font-family:var(--font-head);font-size:18px;color:var(--text);}
+.topbar-right{display:flex;align-items:center;gap:12px;}
+.notif-btn{position:relative;background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:8px 12px;font-size:16px;cursor:pointer;}
+.notif-badge{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;font-size:9px;font-weight:700;border-radius:99px;padding:2px 5px;min-width:16px;text-align:center;}
+.user-chip{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--border);border-radius:99px;padding:5px 14px 5px 6px;cursor:pointer;}
+.user-avatar{width:30px;height:30px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:600;}
+.user-chip span{font-size:13px;font-weight:500;}
+.layout{display:flex;min-height:calc(100vh - 64px);}
+
+/* ══ SIDEBAR ══ */
+.sidebar{width:220px;background:var(--white);border-right:1px solid var(--border);padding:16px 10px;flex-shrink:0;overflow-y:auto;}
+.nav-section{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);padding:0 10px;margin-bottom:6px;margin-top:18px;}
+.nav-section:first-child{margin-top:0;}
+.nav-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:9px;cursor:pointer;color:var(--muted);font-size:13px;font-weight:500;transition:all .15s;margin-bottom:2px;}
+.nav-item:hover{background:var(--bg);color:var(--text);}
+.nav-item.active{background:var(--blue-light);color:var(--blue);font-weight:600;}
+.nav-icon{font-size:14px;width:18px;text-align:center;}
+
+.content{flex:1;padding:28px;overflow-y:auto;}
+.page{display:none;animation:fadeIn .25s ease;}
+.page.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.page-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:16px;}
+.page-header h1{font-family:var(--font-head);font-size:24px;color:var(--text);line-height:1.2;}
+.page-header p{color:var(--muted);font-size:13px;margin-top:3px;}
+
+/* ══ STATS ══ */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+.stats-grid-8{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+.stat-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:10px;}
+.stat-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.stat-icon.blue{background:var(--blue-light);}
+.stat-icon.green{background:var(--green-light);}
+.stat-icon.red{background:var(--red-light);}
+.stat-icon.yellow{background:var(--yellow-light);}
+.stat-icon.purple{background:var(--purple-light);}
+.stat-icon.orange{background:var(--orange-light);}
+.stat-info .label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;}
+.stat-info .value{font-family:var(--font-head);font-size:22px;color:var(--text);line-height:1.2;margin-top:2px;}
+.stat-info .sub{font-size:11px;color:var(--muted);margin-top:2px;}
+
+/* ══ CARD ══ */
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;}
+.card-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--border);}
+.card-head h3{font-family:var(--font-head);font-size:15px;color:var(--text);}
+
+/* ══ TABLE ══ */
+table{width:100%;border-collapse:collapse;}
+thead th{text-align:left;padding:10px 14px;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;background:#f8f9fd;border-bottom:1px solid var(--border);}
+tbody tr{border-bottom:1px solid #f0f2f8;transition:background .1s;}
+tbody tr:hover{background:#f8f9fd;}
+tbody tr:last-child{border-bottom:none;}
+td{padding:11px 14px;font-size:13px;color:var(--text);vertical-align:middle;}
+
+/* ══ PK/FK/NN badges ══ */
+.col-badge{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700;margin-right:3px;}
+.pk{background:#fef9c3;color:#854d0e;border:1px solid #fde047;}
+.fk{background:#dbeafe;color:#1e40af;border:1px solid #93c5fd;}
+.nn{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;}
+.uq{background:#f0fdf4;color:#15803d;border:1px solid #86efac;}
+
+/* ══ BADGE ══ */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:600;}
+.badge-green{background:var(--green-light);color:var(--green);}
+.badge-red{background:var(--red-light);color:var(--red);}
+.badge-yellow{background:var(--yellow-light);color:var(--yellow);}
+.badge-blue{background:var(--blue-light);color:var(--blue);}
+.badge-purple{background:var(--purple-light);color:var(--purple);}
+.badge-orange{background:var(--orange-light);color:var(--orange);}
+.badge-gray{background:var(--bg);color:var(--muted);border:1px solid var(--border);}
+
+/* ══ BTN ══ */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:9px;font-size:13px;font-weight:600;font-family:var(--font-body);cursor:pointer;border:none;transition:all .15s;}
+.btn:hover{transform:translateY(-1px);}
+.btn-sm{padding:5px 10px;font-size:12px;border-radius:7px;}
+.btn-blue{background:var(--blue);color:#fff;box-shadow:0 2px 8px rgba(26,86,219,.25);}
+.btn-blue:hover{background:#1e40af;}
+.btn-green{background:var(--green);color:#fff;}
+.btn-red{background:var(--red);color:#fff;}
+.btn-outline{background:var(--white);color:var(--text);border:1.5px solid var(--border2);}
+.btn-outline:hover{background:var(--bg);border-color:var(--blue);color:var(--blue);}
+
+/* ══ FORM ══ */
+.action-row{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;}
+.search-wrap{position:relative;}
+.search-wrap input{border:1.5px solid var(--border2);border-radius:9px;padding:9px 14px 9px 36px;font-family:var(--font-body);font-size:13px;color:var(--text);background:var(--white);outline:none;width:220px;transition:border-color .2s;}
+.search-wrap input:focus{border-color:var(--blue);}
+.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px;}
+
+/* ══ MODAL ══ */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;align-items:center;justify-content:center;backdrop-filter:blur(3px);}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--white);border-radius:16px;padding:28px;width:520px;max-width:95vw;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg);animation:fadeIn .25s ease;}
+.modal-title{font-family:var(--font-head);font-size:20px;color:var(--text);margin-bottom:4px;}
+.modal-sub{font-size:12px;color:var(--muted);margin-bottom:20px;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.form-grid .full{grid-column:1/-1;}
+.form-field label{display:block;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;}
+.form-field input,.form-field select,.form-field textarea{width:100%;border:1.5px solid var(--border2);border-radius:9px;padding:9px 12px;font-family:var(--font-body);font-size:13px;color:var(--text);background:var(--white);outline:none;transition:border-color .2s;}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,86,219,.08);}
+.form-field input[readonly]{background:var(--bg);color:var(--muted);}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;padding-top:16px;border-top:1px solid var(--border);}
+
+/* ══ NOTIF ══ */
+.notif-panel{display:none;position:fixed;top:72px;right:20px;width:340px;background:var(--white);border:1px solid var(--border);border-radius:14px;z-index:300;box-shadow:var(--shadow-lg);}
+.notif-panel.open{display:block;}
+.notif-head{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.notif-head h4{font-family:var(--font-head);font-size:15px;}
+.notif-item{padding:12px 18px;border-bottom:1px solid #f5f6fa;display:flex;gap:12px;align-items:flex-start;}
+.notif-item:last-child{border-bottom:none;}
+.notif-dot{width:8px;height:8px;background:var(--red);border-radius:50%;margin-top:5px;flex-shrink:0;}
+.notif-item-title{font-weight:600;font-size:13px;}
+.notif-item-desc{font-size:12px;color:var(--muted);margin-top:2px;}
+
+/* ══ CHARTS ══ */
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px;}
+.chart-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-sm);}
+.chart-card h3{font-family:var(--font-head);font-size:15px;color:var(--text);margin-bottom:16px;}
+.chart-wrap{position:relative;height:220px;}
+.chart-wrap-tall{position:relative;height:260px;}
+
+/* ══ PRODUCT CARDS ══ */
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.product-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);transition:all .2s;}
+.product-card:hover{box-shadow:var(--shadow);transform:translateY(-2px);}
+.product-card-img{width:100%;height:300px;object-fit:cover;background:var(--bg);display:block;}
+.product-card-img-placeholder{width:100%;height:300px;background:linear-gradient(135deg,#f0f4ff,#e8edf8);display:flex;align-items:center;justify-content:center;font-size:48px;}
+.upload-zone{cursor:pointer;transition:all .2s;border:2px dashed var(--border2)!important;}
+.upload-zone:hover{background:var(--blue-light)!important;border-color:var(--blue)!important;}
+.product-card-body{padding:10px 12px;}
+.product-card-name{font-weight:600;font-size:12px;color:var(--text);margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.product-card-supplier{font-size:10px;color:var(--muted);margin-bottom:8px;}
+.product-card-prices{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.price-alis{font-size:10px;color:var(--muted);}
+.price-satis{font-size:13px;font-weight:700;color:var(--blue);font-family:var(--font-head);}
+.product-card-footer{display:flex;flex-direction:column;gap:8px;padding-top:8px;border-top:1px solid var(--border);}
+.footer-btns{display:flex;gap:4px;width:100%;}
+.footer-btns button{flex:1;}
+.stok-num{font-size:11px;font-weight:600;}
+.progress-wrap{display:flex;align-items:center;gap:8px;}
+.progress-bar{height:5px;background:var(--border);border-radius:99px;width:80px;overflow:hidden;}
+.progress-fill{height:100%;border-radius:99px;}
+.product-img{width:40px;height:40px;border-radius:9px;object-fit:cover;border:1px solid var(--border);}
+.product-img-placeholder{width:40px;height:40px;border-radius:9px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:18px;}
+.product-cell{display:flex;align-items:center;gap:10px;}
+.product-name{font-weight:500;}
+.view-toggle{display:flex;background:var(--bg);border-radius:8px;padding:3px;}
+.view-toggle button{background:none;border:none;padding:5px 10px;border-radius:6px;cursor:pointer;font-size:14px;transition:background .15s;}
+.view-toggle button.active{background:var(--white);box-shadow:var(--shadow-sm);}
+
+/* ══ SQL ══ */
+.sql-editor{width:100%;min-height:130px;background:#0f172a;border:1px solid #1e293b;border-radius:var(--radius);padding:14px;color:#7dd3fc;font-family:'Courier New',monospace;font-size:13px;line-height:1.7;outline:none;resize:vertical;}
+.sql-result{width:100%;min-height:80px;max-height:300px;overflow:auto;background:#0f172a;border:1px solid #1e293b;border-radius:var(--radius);padding:14px;color:#86efac;font-family:'Courier New',monospace;font-size:12px;line-height:1.6;white-space:pre;margin-top:12px;}
+.quick-sql{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+
+/* ══ SCHEMA ══ */
+.schema-diagram{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px;}
+.schema-table{background:var(--white);border:1px solid var(--border);border-radius:10px;overflow:hidden;box-shadow:var(--shadow-sm);}
+.schema-table-head{background:#1a56db;color:#fff;padding:8px 12px;font-size:12px;font-weight:700;font-family:var(--font-head);display:flex;align-items:center;gap:6px;}
+.schema-table-body{padding:0;}
+.schema-row{display:flex;align-items:center;gap:6px;padding:6px 12px;border-bottom:1px solid #f0f2f8;font-size:11px;font-family:'Courier New',monospace;}
+.schema-row:last-child{border-bottom:none;}
+.schema-row .col-name{color:var(--text);font-weight:600;flex:1;}
+.schema-row .col-type{color:var(--muted);font-size:10px;}
+
+/* ══ ZAM / MISC ══ */
+.zam-info{background:linear-gradient(135deg,#eff4ff,#dbeafe);border:1px solid #bfdbfe;border-radius:var(--radius);padding:14px 18px;margin-bottom:18px;font-size:13px;color:#1e40af;display:flex;align-items:center;gap:10px;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;}
+.divider{border:none;border-top:1px solid var(--border);margin:18px 0;}
+.kpi-row{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
+.kpi-chip{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:12px;color:var(--text);}
+.kpi-chip strong{color:var(--blue);}
+</style>
+</head>
+<body>
+
+<!-- ══ LOGIN ══ -->
+<div id="loginScreen">
+  <div class="login-left">
+    <div class="login-grid-bg"></div>
+    <div class="login-brand">
+      <div class="login-badge">✦ Yönetim Sistemi</div>
+      <h1>Temizlik Şirketi<br><span>Yönetim Paneli</span></h1>
+      <div class="erp-tag">/ ERP</div>
+      <div class="login-scenario">
+        <p>Her sabah kapıdan giren ekibiniz, her gece kapatılan iş emri —<br>hepsi tek ekranda, tam kontrolünüzde.</p>
+        <div class="author">Stok · Personel · Finans · Kalite · Bakım</div>
+      </div>
+    </div>
+    <div class="login-features">
+      <div class="login-feature"><div class="dot"></div> Gerçek zamanlı stok & tedarikçi takibi</div>
+      <div class="login-feature"><div class="dot"></div> Personel, maaş ve iş emri yönetimi</div>
+      <div class="login-feature"><div class="dot"></div> Gelir–gider ve kâr analizi</div>
+      <div class="login-feature"><div class="dot"></div> Kalite kontrol & ekipman bakımı</div>
+    </div>
+  </div>
+  <div class="login-right">
+    <div class="login-form-wrap">
+      <h2>Giriş Yap</h2>
+      <p class="sub">Panele erişmek için kimlik bilgilerinizi girin</p>
+      <div class="field"><label>Kullanıcı Adı</label><input id="loginUser" type="text" placeholder="admin" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <div class="field"><label>Şifre</label><input id="loginPass" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <button class="btn-login" onclick="doLogin()">Giriş Yap →</button>
+      <p class="login-error" id="loginErr">❌ Hatalı kullanıcı adı veya şifre.</p>
+      <div class="login-hint">💡 Demo: <strong>admin</strong> / <strong>1234</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ APP ══ -->
+<div id="app">
+  <div class="topbar">
+    <div class="topbar-brand">
+      <div class="mark">🧹</div>
+      <h2>Temizlik Şirketi ERP</h2>
+    </div>
+    <div class="topbar-right">
+      <button class="notif-btn" onclick="toggleNotif()">🔔<span class="notif-badge" id="notifBadge">0</span></button>
+      <div class="user-chip" onclick="doLogout()">
+        <div class="user-avatar">A</div>
+        <span>Admin</span>
+        <span style="color:var(--muted);font-size:12px">↗</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="notif-panel" id="notifPanel">
+    <div class="notif-head"><h4>⚠️ Uyarılar</h4><span style="font-size:11px;color:var(--muted)" id="notifCount"></span></div>
+    <div id="notifList"></div>
+  </div>
+
+  <div class="layout">
+    <div class="sidebar">
+      <div class="nav-section">Genel</div>
+      <div class="nav-item active" onclick="showPage('dashboard')" id="nav-dashboard"><span class="nav-icon">📊</span> Dashboard</div>
+
+      <div class="nav-section">Envanter</div>
+      <div class="nav-item" onclick="showPage('stok')" id="nav-stok"><span class="nav-icon">📦</span> Stok Yönetimi</div>
+      <div class="nav-item" onclick="showPage('stokHareketleri')" id="nav-stokHareketleri"><span class="nav-icon">🔄</span> Stok Hareketleri</div>
+      <div class="nav-item" onclick="showPage('tedarikciler')" id="nav-tedarikciler"><span class="nav-icon">🚚</span> Tedarikçiler</div>
+      <div class="nav-item" onclick="showPage('zamHesap')" id="nav-zamHesap"><span class="nav-icon">📈</span> Zam Projeksiyonu</div>
+
+      <div class="nav-section">Satış</div>
+      <div class="nav-item" onclick="showPage('musteriler')" id="nav-musteriler"><span class="nav-icon">👥</span> Müşteriler</div>
+      <div class="nav-item" onclick="showPage('siparisler')" id="nav-siparisler"><span class="nav-icon">🛒</span> Siparişler</div>
+      <div class="nav-item" onclick="showPage('fatura')" id="nav-fatura"><span class="nav-icon">🧾</span> Faturalar</div>
+
+
+
+      <div class="nav-section">İnsan Kaynakları</div>
+      <div class="nav-item" onclick="showPage('personel')" id="nav-personel"><span class="nav-icon">👤</span> Personel</div>
+      <div class="nav-item" onclick="showPage('araclar')" id="nav-araclar"><span class="nav-icon">🚗</span> Araçlar</div>
+      <div class="nav-item" onclick="showPage('maas')" id="nav-maas"><span class="nav-icon">💵</span> Maaş Takibi</div>
+
+      <div class="nav-section">Finans</div>
+      <div class="nav-item" onclick="showPage('finans')" id="nav-finans"><span class="nav-icon">💰</span> Gelir & Gider</div>
+
+      <div class="nav-section">Sistem</div>
+      <div class="nav-item" onclick="showPage('schema')" id="nav-schema"><span class="nav-icon">🗂️</span> Şema Diyagramı</div>
+      <div class="nav-item" onclick="showPage('sql')" id="nav-sql"><span class="nav-icon">🗄️</span> SQL Sorguları</div>
+    </div>
+
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <div class="page active" id="page-dashboard">
+        <div class="page-header"><div><h1>Genel Bakış</h1><p>Tüm operasyonların özeti</p></div></div>
+        <div class="stats-grid-8" id="statsGrid"></div>
+        <!-- GRAFİKLER -->
+        <div class="charts-grid" style="margin-bottom:20px">
+          <div class="chart-card"><h3>📅 Aylık Gelir & Gider</h3><div class="chart-wrap-tall"><canvas id="chartGelirGider"></canvas></div></div>
+          <div class="chart-card"><h3>📦 Stok Seviyeleri</h3><div class="chart-wrap-tall"><canvas id="chartStok"></canvas></div></div>
+        </div>
+        <div class="charts-grid" style="margin-bottom:20px">
+          <div class="chart-card"><h3>🛒 Sipariş Durumları</h3><div class="chart-wrap"><canvas id="chartSiparis"></canvas></div></div>
+          <div class="chart-card"><h3>👥 Departman Dağılımı</h3><div class="chart-wrap"><canvas id="chartDepartman"></canvas></div></div>
+        </div>
+        <div class="chart-card" style="margin-bottom:20px"><h3>🏭 İş Emri Performansı</h3><div class="chart-wrap"><canvas id="chartIsEmri"></canvas></div></div>
+        <div class="two-col">
+          <div class="card"><div class="card-head"><h3>⚠️ Kritik Stok</h3></div>
+            <table><thead><tr><th>Malzeme</th><th>Stok</th><th>Min</th></tr></thead><tbody id="kritikStokTable"></tbody></table></div>
+          <div class="card"><div class="card-head"><h3>🏭 Aktif İş Emirleri</h3></div>
+            <table><thead><tr><th>Başlık</th><th>Atanan</th><th>Durum</th></tr></thead><tbody id="aktifIsTable"></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- STOK -->
+      <div class="page" id="page-stok">
+        <div class="page-header">
+          <div><h1>Stok Yönetimi</h1><p>Malzeme envanteri</p></div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <div class="view-toggle"><button class="active" id="viewCard" onclick="setView('card')">⊞</button><button id="viewList" onclick="setView('list')">☰</button></div>
+            <button class="btn btn-blue" onclick="openModal('malzemeModal')">+ Malzeme Ekle</button>
+          </div>
+        </div>
+        <div class="action-row"><div class="search-wrap"><span class="search-icon">🔍</span><input type="text" placeholder="Malzeme ara..." oninput="renderStok(this.value)"></div></div>
+        <div id="stokCardView" class="product-grid"></div>
+        <div id="stokListView" class="card" style="display:none;">
+          <table><thead><tr><th>ID</th><th>Ürün</th><th>Tedarikçi</th><th>Alış (NN)</th><th>Satış (+%20)</th><th>Stok (NN)</th><th>Min Stok</th><th>Durum</th><th>İşlem</th></tr></thead>
+          <tbody id="stokTable"></tbody></table></div>
+      </div>
+
+      <!-- STOK HAREKETLERİ -->
+      <div class="page" id="page-stokHareketleri">
+        <div class="page-header">
+          <div><h1>Stok Hareketleri</h1><p>Tüm giriş ve çıkış kayıtları</p></div>
+          <button class="btn btn-blue" onclick="openModal('stokHareketModal')">+ Hareket Ekle</button>
+        </div>
+        <div class="action-row"><div class="search-wrap"><span class="search-icon">🔍</span><input type="text" placeholder="Ara..." oninput="renderStokHareketleri(this.value)"></div></div>
+        <div class="card"><table><thead><tr><th>ID</th><th>Tarih</th><th>Malzeme (FK)</th><th>Tür</th><th>Miktar (NN)</th><th>Açıklama</th><th>İşlem</th></tr></thead>
+        <tbody id="stokHareketTable"></tbody></table></div>
+      </div>
+
+      <!-- TEDARİKÇİLER -->
+      <div class="page" id="page-tedarikciler">
+        <div class="page-header"><div><h1>Tedarikçiler</h1><p>Tedarikçi firma kayıtları</p></div><button class="btn btn-blue" onclick="openModal('tedarikciModal')">+ Tedarikçi Ekle</button></div>
+        <div class="action-row"><div class="search-wrap"><span class="search-icon">🔍</span><input type="text" placeholder="Tedarikçi ara..." oninput="renderTedarikciler(this.value)"></div></div>
+        <div class="card"><table><thead><tr><th>ID</th><th>Firma (NN,UQ)</th><th>Yetkili</th><th>Telefon</th><th>Şehir</th><th>Vergi No (UQ)</th><th>İşlem</th></tr></thead>
+        <tbody id="tedarikciTable"></tbody></table></div>
+      </div>
+
+      <!-- MÜŞTERİLER -->
+      <div class="page" id="page-musteriler">
+        <div class="page-header"><div><h1>Müşteriler</h1><p>Müşteri kayıtları</p></div><button class="btn btn-blue" onclick="openModal('musteriModal')">+ Müşteri Ekle</button></div>
+        <div class="action-row"><div class="search-wrap"><span class="search-icon">🔍</span><input type="text" placeholder="Müşteri ara..." oninput="renderMusteriler(this.value)"></div></div>
+        <div class="card"><table><thead><tr><th>ID</th><th>Müşteri (NN)</th><th>Telefon</th><th>Adres</th><th>Siparişler</th><th>Toplam</th><th>İşlem</th></tr></thead>
+        <tbody id="musteriTable"></tbody></table></div>
+      </div>
+
+      <!-- SİPARİŞLER -->
+      <div class="page" id="page-siparisler">
+        <div class="page-header"><div><h1>Siparişler</h1></div><button class="btn btn-blue" onclick="openModal('siparisModal')">+ Yeni Sipariş</button></div>
+        <div class="action-row"><div class="search-wrap"><span class="search-icon">🔍</span><input type="text" placeholder="Sipariş ara..." oninput="renderSiparisler(this.value)"></div></div>
+        <div class="card"><table><thead><tr><th>ID</th><th>Tarih</th><th>Müşteri (FK)</th><th>Malzeme (FK)</th><th>Adet (NN)</th><th>Toplam</th><th>Durum</th></tr></thead>
+        <tbody id="siparisTable"></tbody></table></div>
+      </div>
+
+      <!-- FATURA -->
+      <div class="page" id="page-fatura">
+        <div class="page-header"><div><h1>Faturalar</h1><p>Sipariş bazlı otomatik faturalar</p></div></div>
+        <div class="action-row"><div class="search-wrap"><span class="search-icon">🔍</span><input type="text" placeholder="Müşteri ara..." oninput="renderFatura(this.value)"></div></div>
+        <div class="card"><table><thead><tr><th>Fatura No</th><th>Tarih</th><th>Müşteri (FK)</th><th>Sipariş (FK)</th><th>KDV (%20)</th><th>Toplam (KDV Dahil)</th><th>Durum</th></tr></thead>
+        <tbody id="faturaTable"></tbody></table></div>
+      </div>
+
+      <!-- İŞ EMİRLERİ -->
+      <div class="page" id="page-isEmirleri">
+        <div class="page-header"><div><h1>İş Emirleri</h1></div><button class="btn btn-blue" onclick="openModal('isEmriModal')">+ İş Emri Oluştur</button></div>
+        <div class="action-row"><div class="search-wrap"><span class="search-icon">🔍</span><input type="text" placeholder="İş emri ara..." oninput="renderIsEmirleri(this.value)"></div></div>
+        <div class="card"><table><thead><tr><th>ID</th><th>Başlık (NN)</th><th>Müşteri (FK)</th><th>Personel (FK)</th><th>Öncelik</th><th>Durum</th><th>İşlem</th></tr></thead>
+        <tbody id="isEmriTable"></tbody></table></div>
+      </div>
+
+      <!-- VARDİYA -->
+      <div class="page" id="page-vardiya">
+        <div class="page-header"><div><h1>Vardiyalar</h1><p>Personel çalışma saatleri</p></div><button class="btn btn-blue" onclick="openModal('vardiyaModal')">+ Vardiya Ekle</button></div>
+        <div class="action-row"><div class="search-wrap"><span class="search-icon">🔍</span><input type="text" placeholder="Personel ara..." oninput="renderVardiya(this.value)"></div></div>
+        <div class="card"><table><thead><tr><th>ID</th><th>Personel (FK)</th><th>Tarih (NN)</th><th>Giriş</th><th>Çıkış</th><th>Toplam Saat</th><th>Tip</th><th>İşlem</th></tr></thead>
+        <tbody id="vardiyaTable"></tbody></table></div>
+      </div>
+
+      <!-- KALİTE -->
+      <div class="page" id="page-kalite">
+        <div class="page-header"><div><h1>Kalite Kontrol</h1></div><button class="btn btn-blue" onclick="openModal('kaliteModal')">+ Denetim Ekle</button></div>
+        <div class="action-row"><div class="search-wrap"><span class="search-icon">🔍</span><input type="text" placeholder="Ara..." oninput="renderKalite(this.value)"></div></div>
+        <div class="card"><table><thead><tr><th>ID</th><th>Tarih</th><th>İş Emri (FK)</th><th>Denetçi</th><th>Puan (NN)</th><th>Sonuç</th><th>Notlar</th><th>İşlem</th></tr></thead>
+        <tbody id="kaliteTable"></tbody></table></div>
+      </div>
+
+      <!-- BAKIM -->
+      <div class="page" id="page-bakim">
+        <div class="page-header"><div><h1>Bakım Kayıtları</h1></div><button class="btn btn-blue" onclick="openModal('bakimModal')">+ Bakım Ekle</button></div>
+        <div class="action-row"><div class="search-wrap"><span class="search-icon">🔍</span><input type="text" placeholder="Ekipman ara..." oninput="renderBakim(this.value)"></div></div>
+        <div class="card"><table><thead><tr><th>ID</th><th>Ekipman (NN)</th><th>Tür</th><th>Yapan</th><th>Maliyet</th><th>Tarih</th><th>Sonraki</th><th>Durum</th><th>İşlem</th></tr></thead>
+        <tbody id="bakimTable"></tbody></table></div>
+      </div>
+
+      <!-- PERSONEL -->
+      <div class="page" id="page-personel">
+        <div class="page-header"><div><h1>Personel</h1></div><button class="btn btn-blue" onclick="openModal('personelModal')">+ Personel Ekle</button></div>
+        <div class="action-row"><div class="search-wrap"><span class="search-icon">🔍</span><input type="text" placeholder="Personel ara..." oninput="renderPersonel(this.value)"></div></div>
+        <div class="card"><table><thead><tr><th>ID</th><th>Personel (NN)</th><th>Departman</th><th>Pozisyon</th><th>Telefon</th><th>İşe Giriş</th><th>Maaş (NN)</th><th>Durum</th><th>İşlem</th></tr></thead>
+        <tbody id="personelTable"></tbody></table></div>
+      </div>
+
+      <!-- ARAÇLAR -->
+      <div class="page" id="page-araclar">
+        <div class="page-header"><div><h1>Araçlar</h1><p>Şirket araç envanteri</p></div><button class="btn btn-blue" onclick="openModal('aracModal')">+ Araç Ekle</button></div>
+        <div class="action-row"><div class="search-wrap"><span class="search-icon">🔍</span><input type="text" placeholder="Araç ara..." oninput="renderAraclar(this.value)"></div></div>
+        <div class="card"><table><thead><tr><th>ID</th><th>Plaka (NN,UQ)</th><th>Marka/Model</th><th>Yıl</th><th>Atanan Personel (FK)</th><th>Durum</th><th>Son Bakım</th><th>İşlem</th></tr></thead>
+        <tbody id="aracTable"></tbody></table></div>
+      </div>
+
+      <!-- MAAŞ -->
+      <div class="page" id="page-maas">
+        <div class="page-header"><div><h1>Maaş Takibi</h1></div><button class="btn btn-blue" onclick="openModal('maasModal')">+ Maaş Ödemesi</button></div>
+        <div id="maasStat" style="margin-bottom:16px"></div>
+        <div class="action-row">
+          <div class="search-wrap"><span class="search-icon">🔍</span><input type="text" placeholder="Personel ara..." oninput="renderMaas(this.value)"></div>
+          <select id="maasDönem" onchange="renderMaas()" style="border:1.5px solid var(--border2);border-radius:9px;padding:9px 13px;font-family:var(--font-body);font-size:13px;color:var(--text);background:var(--white);outline:none;"><option value="">Tüm Dönemler</option><option>2025-03</option><option>2025-04</option><option>2025-05</option></select>
+        </div>
+        <div class="card"><table><thead><tr><th>ID</th><th>Dönem (NN)</th><th>Personel (FK)</th><th>Brüt (NN)</th><th>Kesinti</th><th>Net</th><th>Durum</th><th>İşlem</th></tr></thead>
+        <tbody id="maasTable"></tbody></table></div>
+      </div>
+
+      <!-- FİNANS -->
+      <div class="page" id="page-finans">
+        <div class="page-header"><div><h1>Gelir & Gider</h1></div><button class="btn btn-blue" onclick="openModal('finansModal')">+ Hareket Ekle</button></div>
+        <div id="finansStat" style="margin-bottom:16px"></div>
+        <div class="action-row">
+          <div class="search-wrap"><span class="search-icon">🔍</span><input type="text" placeholder="Ara..." oninput="renderFinans(this.value)"></div>
+          <select id="finansTurSel" onchange="renderFinans()" style="border:1.5px solid var(--border2);border-radius:9px;padding:9px 13px;font-family:var(--font-body);font-size:13px;color:var(--text);background:var(--white);outline:none;"><option value="">Tümü</option><option>Gelir</option><option>Gider</option></select>
+        </div>
+        <div class="card"><table><thead><tr><th>ID</th><th>Tarih</th><th>Açıklama (NN)</th><th>Kategori</th><th>Tür (NN)</th><th>Tutar (NN)</th><th>İşlem</th></tr></thead>
+        <tbody id="finansTable"></tbody></table></div>
+      </div>
+
+      <!-- ZAM -->
+      <div class="page" id="page-zamHesap">
+        <div class="page-header"><div><h1>Zam Projeksiyonu</h1><p>Aylık %5 artış tahmini</p></div></div>
+        <div class="zam-info">📋 12 aylık alış ve satış fiyatı tahmini. Satış fiyatı alışın %20 üzerindedir.</div>
+        <div class="action-row"><label style="font-size:13px;font-weight:500;">Malzeme:</label>
+          <select id="zamSel" onchange="renderZam()" style="border:1.5px solid var(--border2);border-radius:9px;padding:9px 13px;font-family:var(--font-body);font-size:13px;color:var(--text);background:var(--white);outline:none;"></select>
+        </div>
+        <div class="card"><table><thead><tr><th>Ay</th><th>Alış</th><th>Satış (+%20)</th><th>Artış</th><th>Durum</th></tr></thead><tbody id="zamTable"></tbody></table></div>
+      </div>
+
+      <!-- ŞEMA DİYAGRAMI -->
+      <div class="page" id="page-schema">
+        <div class="page-header"><div><h1>Şema Diyagramı</h1><p>Tüm tablolar, kolonlar ve ilişkiler</p></div></div>
+        <div class="kpi-row">
+          <div class="kpi-chip"><span class="col-badge pk">PK</span> Primary Key</div>
+          <div class="kpi-chip"><span class="col-badge fk">FK</span> Foreign Key</div>
+          <div class="kpi-chip"><span class="col-badge nn">NN</span> Not Null</div>
+          <div class="kpi-chip"><span class="col-badge uq">UQ</span> Unique</div>
+        </div>
+        <div class="schema-diagram" id="schemaDiagram"></div>
+      </div>
+
+      <!-- SQL -->
+      <div class="page" id="page-sql">
+        <div class="page-header"><div><h1>SQL Sorguları</h1><p>JOIN, GROUP BY, WHERE tam destekli</p></div></div>
+        <div class="quick-sql">
+          <button class="btn btn-outline btn-sm" onclick="setSql('SELECT * FROM malzemeler;')">Malzemeler</button>
+          <button class="btn btn-outline btn-sm" onclick="setSql('SELECT * FROM musteriler;')">Müşteriler</button>
+          <button class="btn btn-outline btn-sm" onclick="setSql('SELECT * FROM siparisler ORDER BY tarih DESC;')">Siparişler</button>
+          <button class="btn btn-outline btn-sm" onclick="setSql('SELECT * FROM personel;')">Personel</button>
+          <button class="btn btn-outline btn-sm" onclick="setSql('SELECT * FROM is_emirleri;')">İş Emirleri</button>
+          <button class="btn btn-outline btn-sm" onclick="setSql('SELECT * FROM finans_hareketleri;')">Finans</button>
+          <button class="btn btn-outline btn-sm" onclick="setSql('SELECT * FROM stok_hareketleri;')">Stok Hareketleri</button>
+          <button class="btn btn-outline btn-sm" onclick="setSql('SELECT * FROM faturalar;')">Faturalar</button>
+          <button class="btn btn-outline btn-sm" onclick="setSql('SELECT * FROM araclar;')">Araçlar</button>
+          <button class="btn btn-outline btn-sm" onclick="setSql('SELECT * FROM vardiyalar;')">Vardiyalar</button>
+          <button class="btn btn-outline btn-sm" onclick="setSql(`SELECT m.ad, m.soyad, SUM(s.toplam) AS ciro\nFROM siparisler s\nJOIN musteriler m ON s.musteri_id = m.id\nGROUP BY m.id\nORDER BY ciro DESC;`)">JOIN Müşteri Ciro</button>
+          <button class="btn btn-outline btn-sm" onclick="setSql(`SELECT ma.malzeme_adi, SUM(sh.miktar) AS toplam_cikis\nFROM stok_hareketleri sh\nJOIN malzemeler ma ON sh.malzeme_id = ma.id\nWHERE sh.tur = 'Çıkış'\nGROUP BY ma.id\nORDER BY toplam_cikis DESC;`)">JOIN Stok Çıkış</button>
+          <button class="btn btn-outline btn-sm" onclick="setSql('SELECT malzeme_adi, stok, min_stok FROM malzemeler WHERE stok <= min_stok;')">Kritik Stok</button>
+        </div>
+        <textarea class="sql-editor" id="sqlEditor" placeholder="SELECT * FROM malzemeler;"></textarea>
+        <div style="display:flex;gap:10px;margin-top:12px;">
+          <button class="btn btn-blue" onclick="runSql()">▶ Çalıştır</button>
+          <button class="btn btn-outline" onclick="document.getElementById('sqlEditor').value=''">Temizle</button>
+        </div>
+        <div class="sql-result" id="sqlResult">-- Sorgu sonuçları burada görünecek</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODALS ══ -->
+<div class="modal-overlay" id="malzemeModal"><div class="modal">
+  <div class="modal-title">📦 Malzeme</div><p class="modal-sub">PK:id · NN:adi,alis,stok</p>
+  <input type="hidden" id="mId">
+  <div class="form-grid">
+    <div class="form-field full"><label>Malzeme Adı (NN)</label><input id="m_adi" placeholder="Ürün adı"></div>
+    <div class="form-field"><label>Tedarikçi</label><input id="m_ted" placeholder="Tedarikçi"></div>
+    <div class="form-field"><label>Alış Fiyatı ₺ (NN)</label><input id="m_alis" type="number" step="0.01" oninput="calcS()"></div>
+    <div class="form-field"><label>Satış (+%20)</label><input id="m_satis" readonly></div>
+    <div class="form-field"><label>Stok (NN)</label><input id="m_stok" type="number" min="0"></div>
+    <div class="form-field"><label>Min Stok</label><input id="m_min" type="number" min="0"></div>
+  </div>
+  <div class="modal-actions"><button class="btn btn-outline" onclick="closeModal('malzemeModal')">İptal</button><button class="btn btn-blue" onclick="saveMalzeme()">Kaydet</button></div>
+</div></div>
+
+<div class="modal-overlay" id="stokHareketModal"><div class="modal">
+  <div class="modal-title">🔄 Stok Hareketi</div><p class="modal-sub">PK:id · FK:malzeme_id · NN:tur,miktar</p>
+  <div class="form-grid">
+    <div class="form-field full"><label>Malzeme (FK)</label><select id="sh_mal"></select></div>
+    <div class="form-field"><label>Tür (NN)</label><select id="sh_tur"><option>Giriş</option><option>Çıkış</option><option>Sayım</option></select></div>
+    <div class="form-field"><label>Miktar (NN)</label><input id="sh_mik" type="number" min="1" value="1"></div>
+    <div class="form-field"><label>Tarih</label><input id="sh_tar" type="date"></div>
+    <div class="form-field full"><label>Açıklama</label><input id="sh_acik" placeholder="Hareket açıklaması"></div>
+  </div>
+  <div class="modal-actions"><button class="btn btn-outline" onclick="closeModal('stokHareketModal')">İptal</button><button class="btn btn-blue" onclick="saveStokHareket()">Kaydet</button></div>
+</div></div>
+
+<div class="modal-overlay" id="tedarikciModal"><div class="modal">
+  <div class="modal-title">🚚 Tedarikçi</div><p class="modal-sub">PK:id · NN,UQ:firma · UQ:vergi_no</p>
+  <input type="hidden" id="tId">
+  <div class="form-grid">
+    <div class="form-field full"><label>Firma Adı (NN,UQ)</label><input id="t_firma" placeholder="Firma adı"></div>
+    <div class="form-field"><label>Yetkili</label><input id="t_yetkili" placeholder="Ad Soyad"></div>
+    <div class="form-field"><label>Telefon</label><input id="t_tel" placeholder="05xx..."></div>
+    <div class="form-field"><label>E-posta</label><input id="t_email" placeholder="email@..."></div>
+    <div class="form-field"><label>Şehir</label><input id="t_sehir" placeholder="Şehir"></div>
+    <div class="form-field"><label>Vergi No (UQ)</label><input id="t_vergi" placeholder="Vergi no"></div>
+  </div>
+  <div class="modal-actions"><button class="btn btn-outline" onclick="closeModal('tedarikciModal')">İptal</button><button class="btn btn-blue" onclick="saveTedarikci()">Kaydet</button></div>
+</div></div>
+
+<div class="modal-overlay" id="musteriModal"><div class="modal">
+  <div class="modal-title">👤 Müşteri</div><p class="modal-sub">PK:id · NN:ad</p>
+  <input type="hidden" id="muId">
+  <div class="form-grid">
+    <div class="form-field"><label>Ad (NN)</label><input id="mu_ad"></div>
+    <div class="form-field"><label>Soyad</label><input id="mu_soyad"></div>
+    <div class="form-field"><label>Telefon</label><input id="mu_tel"></div>
+    <div class="form-field"><label>E-posta</label><input id="mu_email"></div>
+    <div class="form-field full"><label>Adres</label><input id="mu_adres"></div>
+  </div>
+  <div class="modal-actions"><button class="btn btn-outline" onclick="closeModal('musteriModal')">İptal</button><button class="btn btn-blue" onclick="saveMusteri()">Kaydet</button></div>
+</div></div>
+
+<div class="modal-overlay" id="siparisModal"><div class="modal">
+  <div class="modal-title">🛒 Sipariş</div><p class="modal-sub">FK:musteri_id, malzeme_id · NN:adet</p>
+  <div class="form-grid">
+    <div class="form-field full"><label>Müşteri (FK)</label><select id="s_mus"></select></div>
+    <div class="form-field full"><label>Malzeme (FK)</label><select id="s_mal" onchange="calcSip()"></select></div>
+    <div class="form-field"><label>Adet (NN)</label><input id="s_adet" type="number" min="1" value="1" oninput="calcSip()"></div>
+    <div class="form-field"><label>Toplam</label><input id="s_top" readonly></div>
+    <div class="form-field"><label>Tarih</label><input id="s_tar" type="date"></div>
+    <div class="form-field"><label>Durum</label><select id="s_dur"><option>Bekliyor</option><option>Teslim Edildi</option><option>İptal</option></select></div>
+  </div>
+  <div class="modal-actions"><button class="btn btn-outline" onclick="closeModal('siparisModal')">İptal</button><button class="btn btn-blue" onclick="saveSiparis()">Oluştur</button></div>
+</div></div>
+
+<div class="modal-overlay" id="isEmriModal"><div class="modal">
+  <div class="modal-title">🏭 İş Emri</div><p class="modal-sub">PK:id · FK:musteri_id,personel_id · NN:baslik</p>
+  <input type="hidden" id="ieId">
+  <div class="form-grid">
+    <div class="form-field full"><label>Başlık (NN)</label><input id="ie_baslik"></div>
+    <div class="form-field"><label>Müşteri (FK)</label><select id="ie_mus"></select></div>
+    <div class="form-field"><label>Personel (FK)</label><select id="ie_per"></select></div>
+    <div class="form-field"><label>Başlama</label><input id="ie_bas" type="date"></div>
+    <div class="form-field"><label>Bitiş</label><input id="ie_bit" type="date"></div>
+    <div class="form-field"><label>Öncelik</label><select id="ie_onc"><option>Düşük</option><option>Normal</option><option>Yüksek</option><option>Acil</option></select></div>
+    <div class="form-field"><label>Durum</label><select id="ie_dur"><option>Bekliyor</option><option>Devam Ediyor</option><option>Tamamlandı</option><option>İptal</option></select></div>
+    <div class="form-field full"><label>Notlar</label><textarea id="ie_not" rows="2"></textarea></div>
+  </div>
+  <div class="modal-actions"><button class="btn btn-outline" onclick="closeModal('isEmriModal')">İptal</button><button class="btn btn-blue" onclick="saveIsEmri()">Kaydet</button></div>
+</div></div>
+
+<div class="modal-overlay" id="vardiyaModal"><div class="modal">
+  <div class="modal-title">🕐 Vardiya</div><p class="modal-sub">PK:id · FK:personel_id · NN:tarih</p>
+  <div class="form-grid">
+    <div class="form-field full"><label>Personel (FK)</label><select id="va_per"></select></div>
+    <div class="form-field"><label>Tarih (NN)</label><input id="va_tar" type="date"></div>
+    <div class="form-field"><label>Tip</label><select id="va_tip"><option>Gündüz</option><option>Akşam</option><option>Gece</option></select></div>
+    <div class="form-field"><label>Giriş</label><input id="va_gir" type="time" value="08:00"></div>
+    <div class="form-field"><label>Çıkış</label><input id="va_cik" type="time" value="17:00"></div>
+  </div>
+  <div class="modal-actions"><button class="btn btn-outline" onclick="closeModal('vardiyaModal')">İptal</button><button class="btn btn-blue" onclick="saveVardiya()">Kaydet</button></div>
+</div></div>
+
+<div class="modal-overlay" id="kaliteModal"><div class="modal">
+  <div class="modal-title">✅ Kalite Denetimi</div><p class="modal-sub">FK:is_emri_id · NN:puan</p>
+  <input type="hidden" id="kaId">
+  <div class="form-grid">
+    <div class="form-field"><label>İş Emri (FK)</label><select id="ka_ie"></select></div>
+    <div class="form-field"><label>Denetçi</label><input id="ka_den"></div>
+    <div class="form-field"><label>Puan 0-100 (NN)</label><input id="ka_puan" type="number" min="0" max="100" oninput="calcKalite()"></div>
+    <div class="form-field"><label>Sonuç</label><input id="ka_sonuc" readonly></div>
+    <div class="form-field"><label>Tarih</label><input id="ka_tar" type="date"></div>
+    <div class="form-field full"><label>Notlar</label><textarea id="ka_not" rows="2"></textarea></div>
+  </div>
+  <div class="modal-actions"><button class="btn btn-outline" onclick="closeModal('kaliteModal')">İptal</button><button class="btn btn-blue" onclick="saveKalite()">Kaydet</button></div>
+</div></div>
+
+<div class="modal-overlay" id="bakimModal"><div class="modal">
+  <div class="modal-title">🔧 Bakım</div><p class="modal-sub">PK:id · NN:ekipman</p>
+  <input type="hidden" id="baId">
+  <div class="form-grid">
+    <div class="form-field full"><label>Ekipman (NN)</label><input id="ba_ekip"></div>
+    <div class="form-field"><label>Tür</label><select id="ba_tur"><option>Periyodik</option><option>Arıza</option><option>Kalibrasyon</option><option>Temizlik</option></select></div>
+    <div class="form-field"><label>Yapan</label><input id="ba_yapan"></div>
+    <div class="form-field"><label>Maliyet ₺</label><input id="ba_mal" type="number" step="0.01" min="0"></div>
+    <div class="form-field"><label>Tarih</label><input id="ba_tar" type="date"></div>
+    <div class="form-field"><label>Sonraki Bakım</label><input id="ba_son" type="date"></div>
+    <div class="form-field"><label>Durum</label><select id="ba_dur"><option>Tamamlandı</option><option>Devam Ediyor</option><option>Bekliyor</option></select></div>
+  </div>
+  <div class="modal-actions"><button class="btn btn-outline" onclick="closeModal('bakimModal')">İptal</button><button class="btn btn-blue" onclick="saveBakim()">Kaydet</button></div>
+</div></div>
+
+<div class="modal-overlay" id="personelModal"><div class="modal">
+  <div class="modal-title">👤 Personel</div><p class="modal-sub">PK:id · NN:ad,maas</p>
+  <input type="hidden" id="perId">
+  <div class="form-grid">
+    <div class="form-field"><label>Ad (NN)</label><input id="per_ad"></div>
+    <div class="form-field"><label>Soyad</label><input id="per_soyad"></div>
+    <div class="form-field"><label>Departman</label><select id="per_dep"><option>Temizlik</option><option>Lojistik</option><option>Yönetim</option><option>Muhasebe</option><option>Teknik</option></select></div>
+    <div class="form-field"><label>Pozisyon</label><input id="per_poz"></div>
+    <div class="form-field"><label>Telefon</label><input id="per_tel"></div>
+    <div class="form-field"><label>İşe Giriş</label><input id="per_giris" type="date"></div>
+    <div class="form-field"><label>Maaş ₺ (NN)</label><input id="per_maas" type="number" min="0"></div>
+    <div class="form-field"><label>Durum</label><select id="per_dur"><option>Aktif</option><option>İzinli</option><option>Ayrıldı</option></select></div>
+  </div>
+  <div class="modal-actions"><button class="btn btn-outline" onclick="closeModal('personelModal')">İptal</button><button class="btn btn-blue" onclick="savePersonel()">Kaydet</button></div>
+</div></div>
+
+<div class="modal-overlay" id="aracModal"><div class="modal">
+  <div class="modal-title">🚗 Araç</div><p class="modal-sub">PK:id · NN,UQ:plaka · FK:personel_id</p>
+  <input type="hidden" id="arId">
+  <div class="form-grid">
+    <div class="form-field"><label>Plaka (NN,UQ)</label><input id="ar_plaka" placeholder="34 ABC 123"></div>
+    <div class="form-field"><label>Marka</label><input id="ar_marka" placeholder="Ford"></div>
+    <div class="form-field"><label>Model</label><input id="ar_model" placeholder="Transit"></div>
+    <div class="form-field"><label>Yıl</label><input id="ar_yil" type="number" placeholder="2022"></div>
+    <div class="form-field"><label>Atanan Personel (FK)</label><select id="ar_per"></select></div>
+    <div class="form-field"><label>Durum</label><select id="ar_dur"><option>Aktif</option><option>Bakımda</option><option>Pasif</option></select></div>
+    <div class="form-field"><label>Son Bakım</label><input id="ar_bakim" type="date"></div>
+  </div>
+  <div class="modal-actions"><button class="btn btn-outline" onclick="closeModal('aracModal')">İptal</button><button class="btn btn-blue" onclick="saveArac()">Kaydet</button></div>
+</div></div>
+
+<div class="modal-overlay" id="maasModal"><div class="modal">
+  <div class="modal-title">💵 Maaş Ödemesi</div><p class="modal-sub">FK:personel_id · NN:donem,brut</p>
+  <div class="form-grid">
+    <div class="form-field full"><label>Personel (FK)</label><select id="ma_per" onchange="calcMaas()"></select></div>
+    <div class="form-field"><label>Dönem (NN)</label><input id="ma_don" placeholder="2025-05"></div>
+    <div class="form-field"><label>Brüt ₺ (NN)</label><input id="ma_brut" type="number" oninput="calcMaas()"></div>
+    <div class="form-field"><label>Kesinti (%15)</label><input id="ma_kes" readonly></div>
+    <div class="form-field"><label>Net</label><input id="ma_net" readonly></div>
+    <div class="form-field"><label>Durum</label><select id="ma_dur"><option>Ödendi</option><option>Bekliyor</option></select></div>
+  </div>
+  <div class="modal-actions"><button class="btn btn-outline" onclick="closeModal('maasModal')">İptal</button><button class="btn btn-blue" onclick="saveMaas()">Kaydet</button></div>
+</div></div>
+
+<div class="modal-overlay" id="finansModal"><div class="modal">
+  <div class="modal-title">💰 Finansal Hareket</div><p class="modal-sub">PK:id · NN:acik,tur,tutar</p>
+  <input type="hidden" id="fiId">
+  <div class="form-grid">
+    <div class="form-field full"><label>Açıklama (NN)</label><input id="fi_acik"></div>
+    <div class="form-field"><label>Kategori</label><select id="fi_kat"><option>Satış Geliri</option><option>Tedarikçi Ödemesi</option><option>Maaş</option><option>Kira</option><option>Bakım</option><option>Araç</option><option>Diğer</option></select></div>
+    <div class="form-field"><label>Tür (NN)</label><select id="fi_tur"><option>Gelir</option><option>Gider</option></select></div>
+    <div class="form-field"><label>Tutar ₺ (NN)</label><input id="fi_tutar" type="number" step="0.01" min="0"></div>
+    <div class="form-field"><label>Tarih</label><input id="fi_tar" type="date"></div>
+  </div>
+  <div class="modal-actions"><button class="btn btn-outline" onclick="closeModal('finansModal')">İptal</button><button class="btn btn-blue" onclick="saveFinans()">Kaydet</button></div>
+</div></div>
+
+<div class="modal-overlay" id="muSipModal"><div class="modal" style="width:580px">
+  <div class="modal-title" id="muSipBaslik"></div>
+  <div class="card"><table><thead><tr><th>Tarih</th><th>Malzeme</th><th>Adet</th><th>Toplam</th><th>Durum</th></tr></thead><tbody id="muSipTable"></tbody></table></div>
+  <div class="modal-actions"><button class="btn btn-outline" onclick="closeModal('muSipModal')">Kapat</button></div>
+</div></div>
+
+<input type="file" id="photoFileInput" accept="image/*" style="display:none" onchange="handlePhotoUpload(event)">
+<div id="_uploadTargetId" style="display:none"></div>
+
+<script>
+const S={get:k=>JSON.parse(localStorage.getItem(k)||'null'),set:(k,v)=>localStorage.setItem(k,JSON.stringify(v))};
+// Fotoğraflar localStorage'da saklanır
+const photoStore = new Proxy({}, {
+  get(_, id) {
+    return localStorage.getItem('photo_' + id) || null;
+  },
+  set(_, id, val) {
+    if (val) localStorage.setItem('photo_' + id, val);
+    else localStorage.removeItem('photo_' + id);
+    return true;
+  },
+  deleteProperty(_, id) {
+    localStorage.removeItem('photo_' + id);
+    return true;
+  }
+});
+const EMOJIS=['🧴','🧹','🧼','🪣','🧽','🪟','🗑️','🫧','🧻','🚿','🍶','💉','🧤','🔧','🌸'];
+const AYLAR=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+let charts={};
+
+function initData(){
+  if(!S.get('malzemeler'))S.set('malzemeler',[
+    {id:1,adi:'Çamaşır Suyu 5L',tedarikci:'KimSan A.Ş.',alis:45,stok:28,minStok:10},
+    {id:2,adi:'Deterjan Tozu 10kg',tedarikci:'TemizKim Ltd.',alis:320,stok:14,minStok:8},
+    {id:3,adi:'Sıvı El Sabunu 1L',tedarikci:'HijyenPro',alis:38,stok:50,minStok:15},
+    {id:4,adi:'Yüzey Temizleyici',tedarikci:'KimSan A.Ş.',alis:65,stok:6,minStok:10},
+    {id:5,adi:'Çöp Torbası 100lü',tedarikci:'PlastikSan',alis:85,stok:4,minStok:10},
+    {id:6,adi:'Cam Temizleyici',tedarikci:'TemizKim Ltd.',alis:42,stok:35,minStok:12},
+    {id:7,adi:'Yer Temizleyici 5L',tedarikci:'HijyenPro',alis:120,stok:18,minStok:6},
+    {id:8,adi:'Mikrofibr Bez 10lu',tedarikci:'TextilCo',alis:110,stok:40,minStok:15},
+    {id:9,adi:'Dezenfektan 2L',tedarikci:'MedHijyen',alis:185,stok:9,minStok:5},
+    {id:10,adi:'Banyo Temizleyici',tedarikci:'KimSan A.Ş.',alis:70,stok:3,minStok:10},
+  ]);
+  if(!S.get('tedarikciler'))S.set('tedarikciler',[
+    {id:1,firma:'KimSan A.Ş.',yetkili:'Murat Kaya',tel:'0212 555 0101',email:'info@kimsan.com',sehir:'İstanbul',vergi:'1234567890'},
+    {id:2,firma:'TemizKim Ltd.',yetkili:'Sevgi Aydın',tel:'0312 444 0202',email:'sevgi@temizkimltd.com',sehir:'Ankara',vergi:'9876543210'},
+    {id:3,firma:'HijyenPro',yetkili:'Alper Demir',tel:'0232 333 0303',email:'alper@hijyenpro.com',sehir:'İzmir',vergi:'5566778899'},
+    {id:4,firma:'PlastikSan',yetkili:'Nermin Öz',tel:'0224 222 0404',email:'nermin@plastiksan.com',sehir:'Bursa',vergi:'1122334455'},
+    {id:5,firma:'MedHijyen',yetkili:'Baran Çelik',tel:'0322 111 0505',email:'baran@medhijyen.com',sehir:'Adana',vergi:'6677889900'},
+  ]);
+  if(!S.get('musteriler'))S.set('musteriler',[
+    {id:1,ad:'Ahmet',soyad:'Yılmaz',tel:'0532 111 2233',email:'ahmet@test.com',adres:'Kadıköy, İstanbul'},
+    {id:2,ad:'Fatma',soyad:'Kaya',tel:'0541 222 3344',email:'fatma@test.com',adres:'Çankaya, Ankara'},
+    {id:3,ad:'Mehmet',soyad:'Demir',tel:'0555 333 4455',email:'mehmet@test.com',adres:'Konak, İzmir'},
+    {id:4,ad:'Ayşe',soyad:'Çelik',tel:'0531 444 5566',email:'ayse@test.com',adres:'Nilüfer, Bursa'},
+  ]);
+  if(!S.get('siparisler'))S.set('siparisler',[
+    {id:1,musteriId:1,malzemeId:3,adet:5,birimFiyat:45.6,toplam:228,tarih:'2025-01-15',durum:'Teslim Edildi'},
+    {id:2,musteriId:2,malzemeId:1,adet:3,birimFiyat:54,toplam:162,tarih:'2025-02-05',durum:'Teslim Edildi'},
+    {id:3,musteriId:3,malzemeId:7,adet:2,birimFiyat:144,toplam:288,tarih:'2025-02-20',durum:'Teslim Edildi'},
+    {id:4,musteriId:1,malzemeId:5,adet:4,birimFiyat:102,toplam:408,tarih:'2025-03-10',durum:'Teslim Edildi'},
+    {id:5,musteriId:4,malzemeId:9,adet:1,birimFiyat:222,toplam:222,tarih:'2025-03-22',durum:'Teslim Edildi'},
+    {id:6,musteriId:2,malzemeId:2,adet:2,birimFiyat:384,toplam:768,tarih:'2025-04-01',durum:'Teslim Edildi'},
+    {id:7,musteriId:3,malzemeId:6,adet:5,birimFiyat:50.4,toplam:252,tarih:'2025-04-15',durum:'Bekliyor'},
+    {id:8,musteriId:1,malzemeId:8,adet:3,birimFiyat:132,toplam:396,tarih:'2025-05-05',durum:'Bekliyor'},
+  ]);
+  if(!S.get('stokHareketleri'))S.set('stokHareketleri',[
+    {id:1,malzemeId:1,tur:'Giriş',miktar:50,tarih:'2025-04-01',acik:'Tedarikçi teslimi'},
+    {id:2,malzemeId:3,tur:'Çıkış',miktar:10,tarih:'2025-04-05',acik:'Sipariş #1'},
+    {id:3,malzemeId:5,tur:'Çıkış',miktar:20,tarih:'2025-04-10',acik:'Sipariş #4'},
+    {id:4,malzemeId:2,tur:'Giriş',miktar:30,tarih:'2025-04-15',acik:'Periyodik sipariş'},
+    {id:5,malzemeId:10,tur:'Çıkış',miktar:5,tarih:'2025-05-01',acik:'İş emri #1'},
+  ]);
+  if(!S.get('personel'))S.set('personel',[
+    {id:1,ad:'Kemal',soyad:'Arslan',dep:'Temizlik',poz:'Temizlik Uzmanı',tel:'0533 100 1001',giris:'2022-03-01',maas:18000,durum:'Aktif'},
+    {id:2,ad:'Zeynep',soyad:'Şahin',dep:'Yönetim',poz:'Operasyon Müdürü',tel:'0534 200 2002',giris:'2021-06-15',maas:35000,durum:'Aktif'},
+    {id:3,ad:'Burak',soyad:'Yıldız',dep:'Lojistik',poz:'Şoför',tel:'0535 300 3003',giris:'2023-01-10',maas:15000,durum:'Aktif'},
+    {id:4,ad:'Selin',soyad:'Kurt',dep:'Muhasebe',poz:'Muhasebeci',tel:'0536 400 4004',giris:'2022-09-01',maas:28000,durum:'Aktif'},
+    {id:5,ad:'Emre',soyad:'Polat',dep:'Teknik',poz:'Teknisyen',tel:'0537 500 5005',giris:'2023-07-20',maas:22000,durum:'Aktif'},
+    {id:6,ad:'Hande',soyad:'Yılmaz',dep:'Temizlik',poz:'Temizlik Uzmanı',tel:'0538 600 6006',giris:'2024-01-05',maas:17500,durum:'Aktif'},
+  ]);
+  if(!S.get('araclar'))S.set('araclar',[
+    {id:1,plaka:'34 TEM 001',marka:'Ford',model:'Transit',yil:2021,personelId:3,durum:'Aktif',bakim:'2025-03-15'},
+    {id:2,plaka:'06 TEM 002',marka:'Volkswagen',model:'Crafter',yil:2022,personelId:null,durum:'Bakımda',bakim:'2025-04-20'},
+    {id:3,plaka:'35 TEM 003',marka:'Mercedes',model:'Sprinter',yil:2023,personelId:1,durum:'Aktif',bakim:'2025-02-10'},
+  ]);
+  if(!S.get('vardiyalar'))S.set('vardiyalar',[
+    {id:1,personelId:1,tarih:'2025-05-01',tip:'Gündüz',giris:'08:00',cikis:'17:00'},
+    {id:2,personelId:6,tarih:'2025-05-01',tip:'Gündüz',giris:'08:00',cikis:'17:00'},
+    {id:3,personelId:3,tarih:'2025-05-01',tip:'Akşam',giris:'14:00',cikis:'22:00'},
+    {id:4,personelId:1,tarih:'2025-05-02',tip:'Gündüz',giris:'08:00',cikis:'17:00'},
+  ]);
+  if(!S.get('isEmirleri'))S.set('isEmirleri',[
+    {id:1,baslik:'Ofis Derin Temizliği',musteriId:1,personelId:1,oncelik:'Yüksek',durum:'Tamamlandı',baslama:'2025-03-10',bitis:'2025-03-10',notlar:''},
+    {id:2,baslik:'Cam Silme Hizmeti',musteriId:2,personelId:6,oncelik:'Normal',durum:'Tamamlandı',baslama:'2025-04-01',bitis:'2025-04-02',notlar:''},
+    {id:3,baslik:'Zemin Temizliği',musteriId:3,personelId:1,oncelik:'Acil',durum:'Devam Ediyor',baslama:'2025-05-10',bitis:'2025-05-10',notlar:''},
+    {id:4,baslik:'Dezenfeksiyon',musteriId:4,personelId:5,oncelik:'Yüksek',durum:'Bekliyor',baslama:'2025-05-20',bitis:'2025-05-20',notlar:''},
+    {id:5,baslik:'Genel Temizlik',musteriId:1,personelId:6,oncelik:'Normal',durum:'Bekliyor',baslama:'2025-05-25',bitis:'2025-05-25',notlar:''},
+  ]);
+  if(!S.get('kalite'))S.set('kalite',[
+    {id:1,isEmriId:1,denetci:'Zeynep Şahin',puan:92,sonuc:'Mükemmel',notlar:'Harika iş',tarih:'2025-03-10'},
+    {id:2,isEmriId:2,denetci:'Zeynep Şahin',puan:75,sonuc:'Geçti',notlar:'Bazı alanlar tekrar',tarih:'2025-04-02'},
+  ]);
+  if(!S.get('bakim'))S.set('bakim',[
+    {id:1,ekipman:'Endüstriyel Süpürge #1',tur:'Periyodik',yapan:'Emre Polat',maliyet:350,tarih:'2025-04-05',sonraki:'2025-07-05',durum:'Tamamlandı'},
+    {id:2,ekipman:'Buharlı Temizleme',tur:'Arıza',yapan:'Emre Polat',maliyet:1200,tarih:'2025-04-20',sonraki:'2025-10-20',durum:'Tamamlandı'},
+    {id:3,ekipman:'Hava Filtresi',tur:'Kalibrasyon',yapan:'Teknik Servis',maliyet:500,tarih:'2025-05-01',sonraki:'2025-11-01',durum:'Bekliyor'},
+  ]);
+  if(!S.get('maasOdeme'))S.set('maasOdeme',[
+    {id:1,personelId:1,donem:'2025-03',brut:18000,kesinti:2700,net:15300,durum:'Ödendi'},
+    {id:2,personelId:2,donem:'2025-03',brut:35000,kesinti:5250,net:29750,durum:'Ödendi'},
+    {id:3,personelId:1,donem:'2025-04',brut:18000,kesinti:2700,net:15300,durum:'Ödendi'},
+    {id:4,personelId:2,donem:'2025-04',brut:35000,kesinti:5250,net:29750,durum:'Ödendi'},
+    {id:5,personelId:3,donem:'2025-04',brut:15000,kesinti:2250,net:12750,durum:'Ödendi'},
+    {id:6,personelId:4,donem:'2025-04',brut:28000,kesinti:4200,net:23800,durum:'Ödendi'},
+    {id:7,personelId:1,donem:'2025-05',brut:18000,kesinti:2700,net:15300,durum:'Bekliyor'},
+    {id:8,personelId:2,donem:'2025-05',brut:35000,kesinti:5250,net:29750,durum:'Bekliyor'},
+  ]);
+  if(!S.get('finans'))S.set('finans',[
+    {id:1,acik:'Ocak Satış',kat:'Satış Geliri',tur:'Gelir',tutar:6500,tarih:'2025-01-31'},
+    {id:2,acik:'Şubat Satış',kat:'Satış Geliri',tur:'Gelir',tutar:7200,tarih:'2025-02-28'},
+    {id:3,acik:'Mart Satış',kat:'Satış Geliri',tur:'Gelir',tutar:8100,tarih:'2025-03-31'},
+    {id:4,acik:'Nisan Satış',kat:'Satış Geliri',tur:'Gelir',tutar:9500,tarih:'2025-04-30'},
+    {id:5,acik:'Mayıs Ön Ödeme',kat:'Satış Geliri',tur:'Gelir',tutar:4200,tarih:'2025-05-10'},
+    {id:6,acik:'Ocak Kira',kat:'Kira',tur:'Gider',tutar:4500,tarih:'2025-01-01'},
+    {id:7,acik:'Şubat Kira',kat:'Kira',tur:'Gider',tutar:4500,tarih:'2025-02-01'},
+    {id:8,acik:'Mart Kira',kat:'Kira',tur:'Gider',tutar:4500,tarih:'2025-03-01'},
+    {id:9,acik:'Nisan Kira',kat:'Kira',tur:'Gider',tutar:4500,tarih:'2025-04-01'},
+    {id:10,acik:'Malzeme Alımı Mart',kat:'Tedarikçi Ödemesi',tur:'Gider',tutar:3200,tarih:'2025-03-15'},
+    {id:11,acik:'Malzeme Alımı Nisan',kat:'Tedarikçi Ödemesi',tur:'Gider',tutar:2800,tarih:'2025-04-15'},
+    {id:12,acik:'Araç Yakıt Nisan',kat:'Araç',tur:'Gider',tutar:850,tarih:'2025-04-20'},
+  ]);
+  ['nM','nT','nMu','nS','nSH','nPer','nAR','nVA','nIE','nKA','nBA','nMA','nFI'].forEach((k,i)=>{if(!S.get(k))S.set(k,[11,6,5,9,6,7,4,5,6,3,4,9,13][i]);});
+}
+
+// Yardımcı
+const sF=a=>+(a*1.20).toFixed(2);
+const tl=v=>new Intl.NumberFormat('tr-TR',{minimumFractionDigits:2}).format(v)+' ₺';
+const mzm=()=>S.get('malzemeler')||[];
+const ted=()=>S.get('tedarikciler')||[];
+const mus=()=>S.get('musteriler')||[];
+const sip=()=>S.get('siparisler')||[];
+const shk=()=>S.get('stokHareketleri')||[];
+const per=()=>S.get('personel')||[];
+const arc=()=>S.get('araclar')||[];
+const vrd=()=>S.get('vardiyalar')||[];
+const isE=()=>S.get('isEmirleri')||[];
+const kal=()=>S.get('kalite')||[];
+const bak=()=>S.get('bakim')||[];
+const maas=()=>S.get('maasOdeme')||[];
+const fin=()=>S.get('finans')||[];
+const today=()=>new Date().toISOString().split('T')[0];
+const pid=x=>x?`<span style="font-size:10px;color:var(--muted);margin-right:4px">#${x}</span>`:'';
+
+// LOGIN
+function doLogin(){
+  if(document.getElementById('loginUser').value==='admin'&&document.getElementById('loginPass').value==='1234'){
+    document.getElementById('loginScreen').style.display='none';
+    document.getElementById('app').style.display='block';
+    initData();renderAll();
+  } else document.getElementById('loginErr').style.display='block';
+}
+function doLogout(){document.getElementById('app').style.display='none';document.getElementById('loginScreen').style.display='flex';}
+
+function renderAll(){
+  renderDashboard();renderStok();renderStokHareketleri();renderTedarikciler();
+  renderMusteriler();renderSiparisler();renderFatura();
+  renderIsEmirleri();renderVardiya();renderKalite();renderBakim();
+  renderPersonel();renderAraclar();renderMaas();renderFinans();
+  fillZamSel();renderSchema();checkNotif();
+}
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.getElementById('nav-'+id).classList.add('active');
+  if(id==='zamHesap')renderZam();
+  if(id==='dashboard')renderCharts();
+}
+
+// NOTIF
+function checkNotif(){
+  const k=mzm().filter(m=>m.stok<=m.minStok);
+  const ak=isE().filter(i=>i.durum==='Bekliyor'||i.durum==='Devam Ediyor');
+  const total=k.length+ak.length;
+  document.getElementById('notifBadge').textContent=total;
+  document.getElementById('notifCount').textContent=total+' uyarı';
+  document.getElementById('notifList').innerHTML=[
+    ...k.map(m=>`<div class="notif-item"><div class="notif-dot"></div><div><div class="notif-item-title">📦 ${m.adi}</div><div class="notif-item-desc">Stok: ${m.stok}/${m.minStok}</div></div></div>`),
+    ...ak.slice(0,3).map(i=>`<div class="notif-item"><div class="notif-dot" style="background:var(--yellow)"></div><div><div class="notif-item-title">🏭 ${i.baslik}</div><div class="notif-item-desc">${i.durum}</div></div></div>`),
+  ].join('')||'<div class="notif-item"><div style="font-size:13px;color:var(--muted)">✅ Uyarı yok</div></div>';
+}
+function toggleNotif(){document.getElementById('notifPanel').classList.toggle('open');}
+document.addEventListener('click',e=>{if(!e.target.closest('.notif-btn')&&!e.target.closest('#notifPanel'))document.getElementById('notifPanel').classList.remove('open');});
+
+// ══ DASHBOARD ══
+function renderDashboard(){
+  const m=mzm(),s=sip(),p=per(),fi=fin(),ie=isE();
+  const ciro=s.reduce((a,x)=>a+x.toplam,0);
+  const gelir=fi.filter(f=>f.tur==='Gelir').reduce((a,x)=>a+x.tutar,0);
+  const gider=fi.filter(f=>f.tur==='Gider').reduce((a,x)=>a+x.tutar,0);
+  const kritik=m.filter(x=>x.stok<=x.minStok).length;
+  document.getElementById('statsGrid').innerHTML=`
+    <div class="stat-card"><div class="stat-icon blue">📦</div><div class="stat-info"><div class="label">Malzeme</div><div class="value">${m.length}</div><div class="sub">${kritik} kritik</div></div></div>
+    <div class="stat-card"><div class="stat-icon green">👥</div><div class="stat-info"><div class="label">Müşteri</div><div class="value">${mus().length}</div><div class="sub">${s.length} sipariş</div></div></div>
+    <div class="stat-card"><div class="stat-icon yellow">💰</div><div class="stat-info"><div class="label">Ciro</div><div class="value" style="font-size:16px">${tl(ciro)}</div></div></div>
+    <div class="stat-card"><div class="stat-icon purple">👤</div><div class="stat-info"><div class="label">Personel</div><div class="value">${p.filter(x=>x.durum==='Aktif').length}</div><div class="sub">aktif</div></div></div>
+    <div class="stat-card"><div class="stat-icon green">📈</div><div class="stat-info"><div class="label">Gelir</div><div class="value" style="font-size:15px;color:var(--green)">${tl(gelir)}</div></div></div>
+    <div class="stat-card"><div class="stat-icon red">📉</div><div class="stat-info"><div class="label">Gider</div><div class="value" style="font-size:15px;color:var(--red)">${tl(gider)}</div></div></div>
+    <div class="stat-card"><div class="stat-icon blue">🏭</div><div class="stat-info"><div class="label">İş Emri</div><div class="value">${ie.length}</div><div class="sub">${ie.filter(x=>x.durum==='Bekliyor').length} bekliyor</div></div></div>
+    <div class="stat-card"><div class="stat-icon orange">💵</div><div class="stat-info"><div class="label">Net Kâr</div><div class="value" style="font-size:15px;color:${gelir-gider>=0?'var(--green)':'var(--red)'}">${tl(gelir-gider)}</div></div></div>
+  `;
+  const krit=m.filter(x=>x.stok<=x.minStok);
+  document.getElementById('kritikStokTable').innerHTML=krit.length?krit.map(x=>`<tr><td>${x.adi}</td><td><span class="badge badge-red">${x.stok}</span></td><td>${x.minStok}</td></tr>`).join(''):'<tr><td colspan="3" style="text-align:center;color:var(--muted);padding:16px">✅ Tüm stoklar yeterli</td></tr>';
+  const aktif=ie.filter(x=>x.durum!=='Tamamlandı'&&x.durum!=='İptal').slice(0,5);
+  document.getElementById('aktifIsTable').innerHTML=aktif.length?aktif.map(i=>{const p2=per().find(x=>x.id===i.personelId);const dc=i.durum==='Devam Ediyor'?'badge-blue':'badge-yellow';return`<tr><td>${i.baslik}</td><td style="font-size:11px;color:var(--muted)">${p2?p2.ad:'-'}</td><td><span class="badge ${dc}">${i.durum}</span></td></tr>`;}).join(''):'<tr><td colspan="3" style="text-align:center;color:var(--muted)">Yok</td></tr>';
+  renderCharts();
+}
+
+// ══ GRAFİKLER ══
+function renderCharts(){
+  // 1. Aylık Gelir & Gider
+  const ayGelir=Array(5).fill(0),ayGider=Array(5).fill(0);
+  fin().forEach(f=>{
+    const ay=parseInt((f.tarih||'').split('-')[1])-1;
+    if(ay>=0&&ay<5){if(f.tur==='Gelir')ayGelir[ay]+=f.tutar;else ayGider[ay]+=f.tutar;}
+  });
+  mkChart('chartGelirGider','bar',{
+    labels:AYLAR.slice(0,5),
+    datasets:[
+      {label:'Gelir',data:ayGelir,backgroundColor:'rgba(10,124,78,.7)',borderRadius:6},
+      {label:'Gider',data:ayGider,backgroundColor:'rgba(192,57,43,.7)',borderRadius:6}
+    ]
+  },{scales:{y:{ticks:{callback:v=>v.toLocaleString('tr-TR')+'₺'}}}});
+
+  // 2. Stok Seviyeleri (ilk 8)
+  const stokList=mzm().slice(0,8);
+  mkChart('chartStok','bar',{
+    labels:stokList.map(m=>m.adi.split(' ')[0]),
+    datasets:[
+      {label:'Mevcut Stok',data:stokList.map(m=>m.stok),backgroundColor:stokList.map(m=>m.stok<=m.minStok?'rgba(192,57,43,.7)':'rgba(26,86,219,.7)'),borderRadius:6},
+      {label:'Min Stok',data:stokList.map(m=>m.minStok),backgroundColor:'rgba(146,64,14,.3)',borderRadius:6}
+    ]
+  },{indexAxis:'y',scales:{x:{ticks:{stepSize:10}}}});
+
+  // 3. Sipariş Durumları
+  const sd={};sip().forEach(s=>{sd[s.durum]=(sd[s.durum]||0)+1;});
+  mkChart('chartSiparis','doughnut',{
+    labels:Object.keys(sd),
+    datasets:[{data:Object.values(sd),backgroundColor:['rgba(10,124,78,.8)','rgba(146,64,14,.8)','rgba(192,57,43,.8)'],borderWidth:2,borderColor:'#fff'}]
+  },{plugins:{legend:{position:'right'}}});
+
+  // 4. Departman Dağılımı
+  const dd={};per().filter(p=>p.durum==='Aktif').forEach(p=>{dd[p.dep]=(dd[p.dep]||0)+1;});
+  mkChart('chartDepartman','pie',{
+    labels:Object.keys(dd),
+    datasets:[{data:Object.values(dd),backgroundColor:['rgba(26,86,219,.8)','rgba(109,40,217,.8)','rgba(10,124,78,.8)','rgba(146,64,14,.8)','rgba(194,65,12,.8)'],borderWidth:2,borderColor:'#fff'}]
+  },{plugins:{legend:{position:'right'}}});
+
+  // 5. İş Emri Performansı
+  const is={Tamamlandı:0,'Devam Ediyor':0,Bekliyor:0,İptal:0};
+  isE().forEach(i=>{if(is[i.durum]!==undefined)is[i.durum]++;});
+  mkChart('chartIsEmri','bar',{
+    labels:Object.keys(is),
+    datasets:[{label:'İş Emri Sayısı',data:Object.values(is),backgroundColor:['rgba(10,124,78,.7)','rgba(26,86,219,.7)','rgba(146,64,14,.7)','rgba(192,57,43,.7)'],borderRadius:8}]
+  },{scales:{y:{ticks:{stepSize:1}}}});
+}
+
+function mkChart(id,type,data,extraOpts={}){
+  if(charts[id])charts[id].destroy();
+  const ctx=document.getElementById(id);
+  if(!ctx)return;
+  charts[id]=new Chart(ctx,{type,data,options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:type==='doughnut'||type==='pie'||type==='bar'},...(extraOpts.plugins||{})},scales:extraOpts.scales||{},indexAxis:extraOpts.indexAxis||'x'}});
+}
+
+// ══ STOK ══
+let currentView='card';
+function setView(v){
+  currentView=v;
+  document.getElementById('viewCard').classList.toggle('active',v==='card');
+  document.getElementById('viewList').classList.toggle('active',v==='list');
+  document.getElementById('stokCardView').style.display=v==='card'?'grid':'none';
+  document.getElementById('stokListView').style.display=v==='list'?'block':'none';
+}
+function renderStok(ara=''){
+  const list=mzm().filter(m=>m.adi.toLowerCase().includes(ara.toLowerCase())||m.tedarikci.toLowerCase().includes(ara.toLowerCase()));
+  document.getElementById('stokCardView').innerHTML=list.map((m,i)=>{
+    const photo=photoStore[m.id];const dur=m.stok<=m.minStok;
+    const imgHtml=photo?`<img class="product-card-img" src="${photo}" alt="${m.adi}">`:`<div class="product-card-img-placeholder upload-zone" onclick="triggerUpload(${m.id})"><div style="text-align:center;pointer-events:none"><div style="font-size:36px;margin-bottom:6px">${EMOJIS[i%15]}</div><div style="font-size:11px;color:var(--muted)">📷 Fotoğraf Yükle</div></div></div>`;
+    return`<div class="product-card">${imgHtml}<div class="product-card-body"><div class="product-card-name">${m.adi}</div><div class="product-card-supplier">${m.tedarikci}</div><div class="product-card-prices"><div><div class="price-alis">Alış: ${tl(m.alis)}</div><div class="price-satis">${tl(sF(m.alis))}</div></div>${dur?'<span class="badge badge-red">⚠️ Kritik</span>':'<span class="badge badge-green">✅ Stokta</span>'}</div><div class="product-card-footer"><div class="stok-num" style="color:${dur?'var(--red)':'var(--green)'}">📦 ${m.stok} adet</div><div class="footer-btns"><button class="btn btn-sm btn-outline" style="font-size:11px" onclick="triggerUpload(${m.id})">📷</button><button class="btn btn-sm btn-outline" style="font-size:11px" onclick="editM(${m.id})">✏️ Düzenle</button><button class="btn btn-sm btn-red" style="font-size:11px" onclick="delM(${m.id})">🗑️ Sil</button></div></div></div></div>`;
+  }).join('');
+  document.getElementById('stokTable').innerHTML=list.map((m,i)=>{
+    const photo=photoStore[m.id];const dur=m.stok<=m.minStok;
+    const pct=Math.min(100,Math.round(m.stok/(m.minStok*3)*100));const bc=dur?'var(--red)':m.stok<=m.minStok*2?'#f59e0b':'var(--green)';
+    const imgHtml=photo?`<img class="product-img" src="${photo}" style="cursor:pointer" onclick="triggerUpload(${m.id})">`:`<div class="product-img-placeholder" style="cursor:pointer" onclick="triggerUpload(${m.id})">${EMOJIS[i%15]}</div>`;
+    return`<tr><td style="color:var(--muted);font-size:11px">#${m.id}</td><td><div class="product-cell">${imgHtml}<div class="product-name">${m.adi}</div></div></td><td style="font-size:12px;color:var(--muted)">${m.tedarikci}</td><td>${tl(m.alis)}</td><td style="font-weight:600;color:var(--blue)">${tl(sF(m.alis))}</td><td><div class="progress-wrap"><span style="font-weight:600;color:${bc}">${m.stok}</span><div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${bc}"></div></div></div></td><td>${m.minStok}</td><td>${dur?'<span class="badge badge-red">⚠️ Kritik</span>':'<span class="badge badge-green">✅ Normal</span>'}</td><td><div style="display:flex;gap:4px"><button class="btn btn-sm btn-outline" onclick="triggerUpload(${m.id})">📷</button><button class="btn btn-sm btn-outline" onclick="editM(${m.id})">✏️</button><button class="btn btn-sm btn-red" onclick="delM(${m.id})">🗑️</button></div></td></tr>`;
+  }).join('');
+}
+function calcS(){const v=parseFloat(document.getElementById('m_alis').value)||0;document.getElementById('m_satis').value=sF(v).toFixed(2)+' ₺';}
+function saveMalzeme(){
+  const id=document.getElementById('mId').value;
+  const obj={adi:document.getElementById('m_adi').value.trim(),tedarikci:document.getElementById('m_ted').value.trim(),alis:parseFloat(document.getElementById('m_alis').value)||0,stok:parseInt(document.getElementById('m_stok').value)||0,minStok:parseInt(document.getElementById('m_min').value)||5};
+  if(!obj.adi)return;
+  let list=mzm();
+  if(id)list=list.map(m=>m.id==id?{...m,...obj}:m);
+  else{const n=S.get('nM');list.push({id:n,...obj});S.set('nM',n+1);}
+  S.set('malzemeler',list);closeModal('malzemeModal');renderStok();renderDashboard();fillZamSel();checkNotif();
+}
+function editM(id){
+  const m=mzm().find(x=>x.id==id);
+  document.getElementById('mId').value=id;document.getElementById('m_adi').value=m.adi;document.getElementById('m_ted').value=m.tedarikci;document.getElementById('m_alis').value=m.alis;document.getElementById('m_satis').value=sF(m.alis).toFixed(2)+' ₺';document.getElementById('m_stok').value=m.stok;document.getElementById('m_min').value=m.minStok;
+  openModal('malzemeModal');
+}
+function delM(id){S.set('malzemeler',mzm().filter(m=>m.id!=id));delete photoStore[id];renderStok();renderDashboard();checkNotif();}
+
+// STOK HAREKETLERİ
+function renderStokHareketleri(ara=''){
+  const list=shk().filter(h=>{const m=mzm().find(x=>x.id===h.malzemeId);return(m?m.adi:'').toLowerCase().includes(ara.toLowerCase())});
+  document.getElementById('stokHareketTable').innerHTML=list.map(h=>{
+    const m=mzm().find(x=>x.id===h.malzemeId);const dc=h.tur==='Giriş'?'badge-green':h.tur==='Çıkış'?'badge-red':'badge-blue';
+    return`<tr><td style="color:var(--muted);font-size:11px">#${h.id}</td><td>${h.tarih}</td><td>${m?m.adi:'-'} <span class="badge badge-blue" style="font-size:9px">FK</span></td><td><span class="badge ${dc}">${h.tur}</span></td><td style="font-weight:600">${h.miktar}</td><td style="font-size:12px;color:var(--muted)">${h.acik||'-'}</td><td><button class="btn btn-sm btn-red" onclick="delSH(${h.id})">🗑️</button></td></tr>`;
+  }).join('');
+}
+function saveStokHareket(){
+  const mid=parseInt(document.getElementById('sh_mal').value);const tur=document.getElementById('sh_tur').value;const mik=parseInt(document.getElementById('sh_mik').value)||1;
+  let ml=mzm();const m=ml.find(x=>x.id===mid);
+  if(tur==='Çıkış'&&m.stok<mik){alert('Yetersiz stok!');return;}
+  const delta=tur==='Giriş'?mik:tur==='Çıkış'?-mik:0;
+  ml=ml.map(x=>x.id===mid?{...x,stok:x.stok+delta}:x);S.set('malzemeler',ml);
+  const n=S.get('nSH');const list=shk();list.push({id:n,malzemeId:mid,tur,miktar:mik,tarih:document.getElementById('sh_tar').value,acik:document.getElementById('sh_acik').value});
+  S.set('stokHareketleri',list);S.set('nSH',n+1);closeModal('stokHareketModal');renderStokHareketleri();renderStok();renderDashboard();checkNotif();
+}
+function delSH(id){S.set('stokHareketleri',shk().filter(x=>x.id!=id));renderStokHareketleri();}
+
+// TEDARİKÇİ
+function renderTedarikciler(ara=''){
+  const list=ted().filter(t=>(t.firma+t.yetkili).toLowerCase().includes(ara.toLowerCase()));
+  document.getElementById('tedarikciTable').innerHTML=list.map(t=>`<tr><td style="color:var(--muted);font-size:11px">#${t.id}</td><td style="font-weight:600">${t.firma} <span class="badge badge-green" style="font-size:9px">NN UQ</span></td><td>${t.yetkili}</td><td>${t.tel}</td><td>${t.sehir}</td><td style="font-size:12px;color:var(--muted)">${t.vergi} <span class="badge badge-green" style="font-size:9px">UQ</span></td><td><div style="display:flex;gap:4px"><button class="btn btn-sm btn-outline" onclick="editT(${t.id})">✏️</button><button class="btn btn-sm btn-red" onclick="delT(${t.id})">🗑️</button></div></td></tr>`).join('');
+}
+function saveTedarikci(){
+  const id=document.getElementById('tId').value;
+  const obj={firma:document.getElementById('t_firma').value.trim(),yetkili:document.getElementById('t_yetkili').value.trim(),tel:document.getElementById('t_tel').value.trim(),email:document.getElementById('t_email').value.trim(),sehir:document.getElementById('t_sehir').value.trim(),vergi:document.getElementById('t_vergi').value.trim()};
+  if(!obj.firma)return;
+  let list=ted();if(id)list=list.map(t=>t.id==id?{...t,...obj}:t);else{const n=S.get('nT');list.push({id:n,...obj});S.set('nT',n+1);}
+  S.set('tedarikciler',list);closeModal('tedarikciModal');renderTedarikciler();
+}
+function editT(id){const t=ted().find(x=>x.id==id);document.getElementById('tId').value=id;['firma','yetkili','tel','email','sehir','vergi'].forEach(k=>document.getElementById('t_'+k).value=t[k]||'');openModal('tedarikciModal');}
+function delT(id){S.set('tedarikciler',ted().filter(t=>t.id!=id));renderTedarikciler();}
+
+// MÜŞTERİ
+function renderMusteriler(ara=''){
+  const list=mus().filter(m=>(m.ad+' '+m.soyad).toLowerCase().includes(ara.toLowerCase()));
+  document.getElementById('musteriTable').innerHTML=list.map(m=>{
+    const ms=sip().filter(s=>s.musteriId===m.id);const top=ms.reduce((s,x)=>s+x.toplam,0);
+    return`<tr><td style="color:var(--muted);font-size:11px">#${m.id}</td><td><div style="font-weight:500">${m.ad} ${m.soyad} <span class="badge badge-yellow" style="font-size:9px">NN</span></div><div style="font-size:11px;color:var(--muted)">${m.email||''}</div></td><td>${m.tel}</td><td style="font-size:12px;color:var(--muted)">${m.adres}</td><td><span class="badge badge-blue">${ms.length}</span></td><td style="font-weight:600;color:var(--blue)">${tl(top)}</td><td><div style="display:flex;gap:6px"><button class="btn btn-sm btn-outline" onclick="muSip(${m.id})">📋</button><button class="btn btn-sm btn-outline" onclick="editMu(${m.id})">✏️</button><button class="btn btn-sm btn-red" onclick="delMu(${m.id})">🗑️</button></div></td></tr>`;
+  }).join('');
+}
+function saveMusteri(){
+  const id=document.getElementById('muId').value;
+  const obj={ad:document.getElementById('mu_ad').value.trim(),soyad:document.getElementById('mu_soyad').value.trim(),tel:document.getElementById('mu_tel').value.trim(),email:document.getElementById('mu_email').value.trim(),adres:document.getElementById('mu_adres').value.trim()};
+  if(!obj.ad)return;
+  let list=mus();if(id)list=list.map(m=>m.id==id?{...m,...obj}:m);else{const n=S.get('nMu');list.push({id:n,...obj});S.set('nMu',n+1);}
+  S.set('musteriler',list);closeModal('musteriModal');renderMusteriler();renderDashboard();
+}
+function editMu(id){const m=mus().find(x=>x.id==id);document.getElementById('muId').value=id;['ad','soyad','tel','email','adres'].forEach(k=>document.getElementById('mu_'+k).value=m[k]||'');openModal('musteriModal');}
+function delMu(id){S.set('musteriler',mus().filter(m=>m.id!=id));renderMusteriler();renderDashboard();}
+function muSip(id){
+  const m=mus().find(x=>x.id===id),si=sip().filter(s=>s.musteriId===id);
+  document.getElementById('muSipBaslik').textContent=`📋 ${m.ad} ${m.soyad}`;
+  document.getElementById('muSipTable').innerHTML=si.length?si.map(s=>{const ma=mzm().find(x=>x.id===s.malzemeId);const dc=s.durum==='Teslim Edildi'?'badge-green':s.durum==='İptal'?'badge-red':'badge-yellow';return`<tr><td>${s.tarih}</td><td>${ma?ma.adi:'-'}</td><td>${s.adet}</td><td style="font-weight:600">${tl(s.toplam)}</td><td><span class="badge ${dc}">${s.durum}</span></td></tr>`;}).join(''):'<tr><td colspan="5" style="text-align:center;color:var(--muted)">Sipariş yok</td></tr>';
+  openModal('muSipModal');
+}
+
+// SİPARİŞ
+function fillSipSel(){
+  document.getElementById('s_mus').innerHTML=mus().map(m=>`<option value="${m.id}">${m.ad} ${m.soyad}</option>`).join('');
+  document.getElementById('s_mal').innerHTML=mzm().map(m=>`<option value="${m.id}" data-f="${sF(m.alis)}">${m.adi} — ${tl(sF(m.alis))}</option>`).join('');
+  calcSip();
+}
+function calcSip(){const sel=document.getElementById('s_mal');const f=parseFloat(sel.options[sel.selectedIndex]?.dataset.f)||0;const a=parseInt(document.getElementById('s_adet').value)||0;document.getElementById('s_top').value=tl(f*a);}
+function saveSiparis(){
+  const sel=document.getElementById('s_mal');const f=parseFloat(sel.options[sel.selectedIndex].dataset.f);const a=parseInt(document.getElementById('s_adet').value)||1;const mid=parseInt(sel.value);
+  let ml=mzm();const m=ml.find(x=>x.id===mid);if(m.stok<a){alert(`Yetersiz stok! Mevcut: ${m.stok}`);return;}
+  ml=ml.map(x=>x.id===mid?{...x,stok:x.stok-a}:x);S.set('malzemeler',ml);
+  const n=S.get('nS');const si=[...sip()];si.push({id:n,musteriId:parseInt(document.getElementById('s_mus').value),malzemeId:mid,adet:a,birimFiyat:f,toplam:+(f*a).toFixed(2),tarih:document.getElementById('s_tar').value,durum:document.getElementById('s_dur').value});
+  S.set('siparisler',si);S.set('nS',n+1);closeModal('siparisModal');renderSiparisler();renderFatura();renderStok();renderDashboard();checkNotif();
+}
+function renderSiparisler(ara=''){
+  const list=[...sip()].sort((a,b)=>b.id-a.id).filter(s=>{const mu2=mus().find(m=>m.id===s.musteriId),ma2=mzm().find(m=>m.id===s.malzemeId);return((mu2?mu2.ad+' '+mu2.soyad:'')+(ma2?ma2.adi:'')).toLowerCase().includes(ara.toLowerCase());});
+  document.getElementById('siparisTable').innerHTML=list.map(s=>{
+    const mu2=mus().find(m=>m.id===s.musteriId),ma2=mzm().find(m=>m.id===s.malzemeId);const dc=s.durum==='Teslim Edildi'?'badge-green':s.durum==='İptal'?'badge-red':'badge-yellow';
+    return`<tr><td style="color:var(--muted);font-size:11px">#${s.id}</td><td>${s.tarih}</td><td>${mu2?mu2.ad+' '+mu2.soyad:'-'} <span class="badge badge-blue" style="font-size:9px">FK</span></td><td style="font-size:12px;color:var(--muted)">${ma2?ma2.adi:'-'} <span class="badge badge-blue" style="font-size:9px">FK</span></td><td style="font-weight:600">${s.adet}</td><td style="font-weight:600;color:var(--blue)">${tl(s.toplam)}</td><td><span class="badge ${dc}">${s.durum}</span></td></tr>`;
+  }).join('');
+}
+
+// FATURA
+function renderFatura(ara=''){
+  const list=sip().filter(s=>{const mu2=mus().find(m=>m.id===s.musteriId);return(mu2?mu2.ad+' '+mu2.soyad:'').toLowerCase().includes((ara||'').toLowerCase());});
+  document.getElementById('faturaTable').innerHTML=list.map(s=>{
+    const mu2=mus().find(m=>m.id===s.musteriId);const kdv=+(s.toplam*0.20).toFixed(2);const topKdv=+(s.toplam+kdv).toFixed(2);
+    const dc=s.durum==='Teslim Edildi'?'badge-green':'badge-yellow';
+    return`<tr><td style="font-weight:600;color:var(--blue)">FTR-${String(s.id).padStart(4,'0')}</td><td>${s.tarih}</td><td>${mu2?mu2.ad+' '+mu2.soyad:'-'} <span class="badge badge-blue" style="font-size:9px">FK</span></td><td style="color:var(--muted);font-size:11px">SIP-${String(s.id).padStart(4,'0')} <span class="badge badge-blue" style="font-size:9px">FK</span></td><td style="color:var(--red)">${tl(kdv)}</td><td style="font-weight:700;color:var(--blue)">${tl(topKdv)}</td><td><span class="badge ${dc}">${s.durum==='Teslim Edildi'?'Kesildi':'Taslak'}</span></td></tr>`;
+  }).join('');
+}
+
+// İŞ EMRİ
+function fillIsPerMus(){
+  document.getElementById('ie_mus').innerHTML=`<option value="">—</option>`+mus().map(m=>`<option value="${m.id}">${m.ad} ${m.soyad}</option>`).join('');
+  document.getElementById('ie_per').innerHTML=`<option value="">—</option>`+per().filter(p=>p.durum==='Aktif').map(p=>`<option value="${p.id}">${p.ad} ${p.soyad}</option>`).join('');
+}
+function renderIsEmirleri(ara=''){
+  const list=isE().filter(i=>i.baslik.toLowerCase().includes(ara.toLowerCase()));
+  document.getElementById('isEmriTable').innerHTML=list.map(i=>{
+    const mu2=mus().find(m=>m.id===i.musteriId),p2=per().find(x=>x.id===i.personelId);
+    const dc=i.durum==='Tamamlandı'?'badge-green':i.durum==='Devam Ediyor'?'badge-blue':i.durum==='İptal'?'badge-red':'badge-yellow';
+    const oc=i.oncelik==='Acil'?'badge-red':i.oncelik==='Yüksek'?'badge-orange':'badge-gray';
+    return`<tr><td style="color:var(--muted);font-size:11px">#${i.id}</td><td style="font-weight:500">${i.baslik} <span class="badge badge-yellow" style="font-size:9px">NN</span></td><td style="font-size:12px">${mu2?mu2.ad+' '+mu2.soyad:'-'} <span class="badge badge-blue" style="font-size:9px">FK</span></td><td style="font-size:12px">${p2?p2.ad+' '+p2.soyad:'-'} <span class="badge badge-blue" style="font-size:9px">FK</span></td><td><span class="badge ${oc}">${i.oncelik}</span></td><td><span class="badge ${dc}">${i.durum}</span></td><td><div style="display:flex;gap:4px"><button class="btn btn-sm btn-outline" onclick="editIE(${i.id})">✏️</button><button class="btn btn-sm btn-red" onclick="delIE(${i.id})">🗑️</button></div></td></tr>`;
+  }).join('');
+}
+function saveIsEmri(){
+  const id=document.getElementById('ieId').value;
+  const obj={baslik:document.getElementById('ie_baslik').value.trim(),musteriId:parseInt(document.getElementById('ie_mus').value)||null,personelId:parseInt(document.getElementById('ie_per').value)||null,baslama:document.getElementById('ie_bas').value,bitis:document.getElementById('ie_bit').value,oncelik:document.getElementById('ie_onc').value,durum:document.getElementById('ie_dur').value,notlar:document.getElementById('ie_not').value};
+  if(!obj.baslik)return;
+  let list=isE();if(id)list=list.map(x=>x.id==id?{...x,...obj}:x);else{const n=S.get('nIE');list.push({id:n,...obj});S.set('nIE',n+1);}
+  S.set('isEmirleri',list);closeModal('isEmriModal');renderIsEmirleri();renderDashboard();checkNotif();
+}
+function editIE(id){
+  const i=isE().find(x=>x.id==id);fillIsPerMus();document.getElementById('ieId').value=id;document.getElementById('ie_baslik').value=i.baslik;document.getElementById('ie_mus').value=i.musteriId||'';document.getElementById('ie_per').value=i.personelId||'';document.getElementById('ie_bas').value=i.baslama||'';document.getElementById('ie_bit').value=i.bitis||'';document.getElementById('ie_onc').value=i.oncelik;document.getElementById('ie_dur').value=i.durum;document.getElementById('ie_not').value=i.notlar||'';
+  openModal('isEmriModal');
+}
+function delIE(id){S.set('isEmirleri',isE().filter(x=>x.id!=id));renderIsEmirleri();renderDashboard();checkNotif();}
+
+// VARDİYA
+function renderVardiya(ara=''){
+  const list=vrd().filter(v=>{const p2=per().find(x=>x.id===v.personelId);return(p2?p2.ad+' '+p2.soyad:'').toLowerCase().includes(ara.toLowerCase());});
+  document.getElementById('vardiyaTable').innerHTML=list.map(v=>{
+    const p2=per().find(x=>x.id===v.personelId);
+    const saat=v.giris&&v.cikis?((parseInt(v.cikis)-parseInt(v.giris))||8):8;
+    const tc=v.tip==='Gündüz'?'badge-blue':v.tip==='Akşam'?'badge-yellow':'badge-purple';
+    return`<tr><td style="color:var(--muted);font-size:11px">#${v.id}</td><td>${p2?p2.ad+' '+p2.soyad:'-'} <span class="badge badge-blue" style="font-size:9px">FK</span></td><td style="font-weight:500">${v.tarih} <span class="badge badge-yellow" style="font-size:9px">NN</span></td><td>${v.giris}</td><td>${v.cikis}</td><td style="font-weight:600">${v.giris&&v.cikis?calcSaat(v.giris,v.cikis)+' saat':'—'}</td><td><span class="badge ${tc}">${v.tip}</span></td><td><button class="btn btn-sm btn-red" onclick="delVA(${v.id})">🗑️</button></td></tr>`;
+  }).join('');
+}
+function calcSaat(g,c){const[gh,gm]=g.split(':').map(Number);const[ch,cm]=c.split(':').map(Number);return((ch*60+cm)-(gh*60+gm))/60;}
+function saveVardiya(){
+  const n=S.get('nVA');const list=vrd();
+  list.push({id:n,personelId:parseInt(document.getElementById('va_per').value),tarih:document.getElementById('va_tar').value,tip:document.getElementById('va_tip').value,giris:document.getElementById('va_gir').value,cikis:document.getElementById('va_cik').value});
+  S.set('vardiyalar',list);S.set('nVA',n+1);closeModal('vardiyaModal');renderVardiya();
+}
+function delVA(id){S.set('vardiyalar',vrd().filter(x=>x.id!=id));renderVardiya();}
+
+// KALİTE
+function calcKalite(){const p=parseInt(document.getElementById('ka_puan').value)||0;document.getElementById('ka_sonuc').value=p>=85?'Mükemmel':p>=70?'Geçti':p>=50?'Orta':'Başarısız';}
+function fillKaliteIE(){document.getElementById('ka_ie').innerHTML=isE().map(i=>`<option value="${i.id}">${i.baslik}</option>`).join('');}
+function renderKalite(ara=''){
+  const list=kal().filter(k=>(k.denetci+k.notlar).toLowerCase().includes(ara.toLowerCase()));
+  document.getElementById('kaliteTable').innerHTML=list.map(k=>{
+    const ie2=isE().find(x=>x.id===k.isEmriId);const dc=k.sonuc==='Mükemmel'?'badge-green':k.sonuc==='Geçti'?'badge-blue':k.sonuc==='Orta'?'badge-yellow':'badge-red';
+    return`<tr><td style="color:var(--muted);font-size:11px">#${k.id}</td><td>${k.tarih}</td><td>${ie2?ie2.baslik:'-'} <span class="badge badge-blue" style="font-size:9px">FK</span></td><td>${k.denetci}</td><td style="font-weight:600">${k.puan}/100 <span class="badge badge-yellow" style="font-size:9px">NN</span></td><td><span class="badge ${dc}">${k.sonuc}</span></td><td style="font-size:12px;color:var(--muted)">${k.notlar||'-'}</td><td><div style="display:flex;gap:4px"><button class="btn btn-sm btn-outline" onclick="editKA(${k.id})">✏️</button><button class="btn btn-sm btn-red" onclick="delKA(${k.id})">🗑️</button></div></td></tr>`;
+  }).join('');
+}
+function saveKalite(){
+  const id=document.getElementById('kaId').value;const puan=parseInt(document.getElementById('ka_puan').value)||0;
+  const obj={isEmriId:parseInt(document.getElementById('ka_ie').value),denetci:document.getElementById('ka_den').value.trim(),puan,sonuc:document.getElementById('ka_sonuc').value,notlar:document.getElementById('ka_not').value,tarih:document.getElementById('ka_tar').value};
+  let list=kal();if(id)list=list.map(x=>x.id==id?{...x,...obj}:x);else{const n=S.get('nKA');list.push({id:n,...obj});S.set('nKA',n+1);}
+  S.set('kalite',list);closeModal('kaliteModal');renderKalite();
+}
+function editKA(id){const k=kal().find(x=>x.id==id);fillKaliteIE();document.getElementById('kaId').value=id;document.getElementById('ka_ie').value=k.isEmriId;document.getElementById('ka_den').value=k.denetci;document.getElementById('ka_puan').value=k.puan;document.getElementById('ka_sonuc').value=k.sonuc;document.getElementById('ka_tar').value=k.tarih;document.getElementById('ka_not').value=k.notlar||'';openModal('kaliteModal');}
+function delKA(id){S.set('kalite',kal().filter(x=>x.id!=id));renderKalite();}
+
+// BAKIM
+function renderBakim(ara=''){
+  const list=bak().filter(b=>b.ekipman.toLowerCase().includes(ara.toLowerCase()));
+  document.getElementById('bakimTable').innerHTML=list.map(b=>{
+    const dc=b.durum==='Tamamlandı'?'badge-green':b.durum==='Devam Ediyor'?'badge-blue':'badge-yellow';const tc=b.tur==='Arıza'?'badge-red':'badge-gray';
+    return`<tr><td style="color:var(--muted);font-size:11px">#${b.id}</td><td style="font-weight:500">${b.ekipman} <span class="badge badge-yellow" style="font-size:9px">NN</span></td><td><span class="badge ${tc}">${b.tur}</span></td><td>${b.yapan}</td><td style="font-weight:600">${tl(b.maliyet)}</td><td>${b.tarih}</td><td style="color:var(--muted)">${b.sonraki}</td><td><span class="badge ${dc}">${b.durum}</span></td><td><div style="display:flex;gap:4px"><button class="btn btn-sm btn-outline" onclick="editBA(${b.id})">✏️</button><button class="btn btn-sm btn-red" onclick="delBA(${b.id})">🗑️</button></div></td></tr>`;
+  }).join('');
+}
+function saveBakim(){
+  const id=document.getElementById('baId').value;
+  const obj={ekipman:document.getElementById('ba_ekip').value.trim(),tur:document.getElementById('ba_tur').value,yapan:document.getElementById('ba_yapan').value.trim(),maliyet:parseFloat(document.getElementById('ba_mal').value)||0,tarih:document.getElementById('ba_tar').value,sonraki:document.getElementById('ba_son').value,durum:document.getElementById('ba_dur').value};
+  if(!obj.ekipman)return;
+  let list=bak();if(id)list=list.map(x=>x.id==id?{...x,...obj}:x);else{const n=S.get('nBA');list.push({id:n,...obj});S.set('nBA',n+1);}
+  S.set('bakim',list);closeModal('bakimModal');renderBakim();
+}
+function editBA(id){const b=bak().find(x=>x.id==id);document.getElementById('baId').value=id;document.getElementById('ba_ekip').value=b.ekipman;document.getElementById('ba_tur').value=b.tur;document.getElementById('ba_yapan').value=b.yapan;document.getElementById('ba_mal').value=b.maliyet;document.getElementById('ba_tar').value=b.tarih;document.getElementById('ba_son').value=b.sonraki;document.getElementById('ba_dur').value=b.durum;openModal('bakimModal');}
+function delBA(id){S.set('bakim',bak().filter(x=>x.id!=id));renderBakim();}
+
+// PERSONEL
+function renderPersonel(ara=''){
+  const list=per().filter(p=>(p.ad+' '+p.soyad+p.dep).toLowerCase().includes(ara.toLowerCase()));
+  document.getElementById('personelTable').innerHTML=list.map(p=>{
+    const dc=p.durum==='Aktif'?'badge-green':p.durum==='İzinli'?'badge-yellow':'badge-red';
+    return`<tr><td style="color:var(--muted);font-size:11px">#${p.id}</td><td style="font-weight:500">${p.ad} ${p.soyad} <span class="badge badge-yellow" style="font-size:9px">NN</span></td><td><span class="badge badge-blue">${p.dep}</span></td><td style="font-size:12px;color:var(--muted)">${p.poz}</td><td>${p.tel}</td><td style="font-size:12px">${p.giris}</td><td style="font-weight:600;color:var(--blue)">${tl(p.maas)} <span class="badge badge-yellow" style="font-size:9px">NN</span></td><td><span class="badge ${dc}">${p.durum}</span></td><td><div style="display:flex;gap:4px"><button class="btn btn-sm btn-outline" onclick="editPer(${p.id})">✏️</button><button class="btn btn-sm btn-red" onclick="delPer(${p.id})">🗑️</button></div></td></tr>`;
+  }).join('');
+}
+function savePersonel(){
+  const id=document.getElementById('perId').value;
+  const obj={ad:document.getElementById('per_ad').value.trim(),soyad:document.getElementById('per_soyad').value.trim(),dep:document.getElementById('per_dep').value,poz:document.getElementById('per_poz').value.trim(),tel:document.getElementById('per_tel').value.trim(),giris:document.getElementById('per_giris').value,maas:parseFloat(document.getElementById('per_maas').value)||0,durum:document.getElementById('per_dur').value};
+  if(!obj.ad)return;
+  let list=per();if(id)list=list.map(x=>x.id==id?{...x,...obj}:x);else{const n=S.get('nPer');list.push({id:n,...obj});S.set('nPer',n+1);}
+  S.set('personel',list);closeModal('personelModal');renderPersonel();renderDashboard();checkNotif();
+}
+function editPer(id){const p=per().find(x=>x.id==id);document.getElementById('perId').value=id;document.getElementById('per_ad').value=p.ad;document.getElementById('per_soyad').value=p.soyad;document.getElementById('per_dep').value=p.dep;document.getElementById('per_poz').value=p.poz;document.getElementById('per_tel').value=p.tel;document.getElementById('per_giris').value=p.giris;document.getElementById('per_maas').value=p.maas;document.getElementById('per_dur').value=p.durum;openModal('personelModal');}
+function delPer(id){S.set('personel',per().filter(x=>x.id!=id));renderPersonel();renderDashboard();checkNotif();}
+
+// ARAÇLAR
+function renderAraclar(ara=''){
+  const list=arc().filter(a=>(a.plaka+a.marka+a.model).toLowerCase().includes(ara.toLowerCase()));
+  document.getElementById('aracTable').innerHTML=list.map(a=>{
+    const p2=per().find(x=>x.id===a.personelId);const dc=a.durum==='Aktif'?'badge-green':a.durum==='Bakımda'?'badge-yellow':'badge-red';
+    return`<tr><td style="color:var(--muted);font-size:11px">#${a.id}</td><td style="font-weight:600;color:var(--blue)">${a.plaka} <span class="badge badge-green" style="font-size:9px">NN UQ</span></td><td>${a.marka} ${a.model}</td><td>${a.yil}</td><td>${p2?p2.ad+' '+p2.soyad:'—'} <span class="badge badge-blue" style="font-size:9px">FK</span></td><td><span class="badge ${dc}">${a.durum}</span></td><td style="color:var(--muted);font-size:12px">${a.bakim||'—'}</td><td><div style="display:flex;gap:4px"><button class="btn btn-sm btn-outline" onclick="editAR(${a.id})">✏️</button><button class="btn btn-sm btn-red" onclick="delAR(${a.id})">🗑️</button></div></td></tr>`;
+  }).join('');
+}
+function saveArac(){
+  const id=document.getElementById('arId').value;
+  const obj={plaka:document.getElementById('ar_plaka').value.trim(),marka:document.getElementById('ar_marka').value.trim(),model:document.getElementById('ar_model').value.trim(),yil:parseInt(document.getElementById('ar_yil').value)||0,personelId:parseInt(document.getElementById('ar_per').value)||null,durum:document.getElementById('ar_dur').value,bakim:document.getElementById('ar_bakim').value};
+  if(!obj.plaka)return;
+  let list=arc();if(id)list=list.map(x=>x.id==id?{...x,...obj}:x);else{const n=S.get('nAR');list.push({id:n,...obj});S.set('nAR',n+1);}
+  S.set('araclar',list);closeModal('aracModal');renderAraclar();
+}
+function editAR(id){const a=arc().find(x=>x.id==id);document.getElementById('arId').value=id;document.getElementById('ar_plaka').value=a.plaka;document.getElementById('ar_marka').value=a.marka;document.getElementById('ar_model').value=a.model;document.getElementById('ar_yil').value=a.yil;document.getElementById('ar_per').value=a.personelId||'';document.getElementById('ar_dur').value=a.durum;document.getElementById('ar_bakim').value=a.bakim||'';openModal('aracModal');}
+function delAR(id){S.set('araclar',arc().filter(x=>x.id!=id));renderAraclar();}
+
+// MAAŞ
+function calcMaas(){
+  const sel=document.getElementById('ma_per');const pid2=parseInt(sel.value);const p2=per().find(x=>x.id===pid2);
+  if(p2&&!document.getElementById('ma_brut').value)document.getElementById('ma_brut').value=p2.maas;
+  const b=parseFloat(document.getElementById('ma_brut').value)||0;const k=+(b*0.15).toFixed(2);
+  document.getElementById('ma_kes').value=tl(k);document.getElementById('ma_net').value=tl(b-k);
+}
+function fillMaasPer(){document.getElementById('ma_per').innerHTML=per().map(p=>`<option value="${p.id}">${p.ad} ${p.soyad}</option>`).join('');calcMaas();}
+function renderMaas(ara=''){
+  const don=document.getElementById('maasDönem').value;
+  const list=maas().filter(m=>{const p2=per().find(x=>x.id===m.personelId);return(p2?p2.ad+' '+p2.soyad:'').toLowerCase().includes((ara||'').toLowerCase())&&(!don||m.donem===don);});
+  const topBrut=list.reduce((s,x)=>s+x.brut,0),topNet=list.reduce((s,x)=>s+x.net,0);
+  document.getElementById('maasStat').innerHTML=`<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:4px"><div class="kpi-chip">Brüt: <strong>${tl(topBrut)}</strong></div><div class="kpi-chip">Net: <strong>${tl(topNet)}</strong></div><div class="kpi-chip">Kesinti: <strong style="color:var(--red)">${tl(topBrut-topNet)}</strong></div></div>`;
+  document.getElementById('maasTable').innerHTML=list.map(m=>{const p2=per().find(x=>x.id===m.personelId);const dc=m.durum==='Ödendi'?'badge-green':'badge-yellow';return`<tr><td style="color:var(--muted);font-size:11px">#${m.id}</td><td>${m.donem} <span class="badge badge-yellow" style="font-size:9px">NN</span></td><td style="font-weight:500">${p2?p2.ad+' '+p2.soyad:'-'} <span class="badge badge-blue" style="font-size:9px">FK</span></td><td>${tl(m.brut)} <span class="badge badge-yellow" style="font-size:9px">NN</span></td><td style="color:var(--red)">${tl(m.kesinti)}</td><td style="font-weight:600;color:var(--green)">${tl(m.net)}</td><td><span class="badge ${dc}">${m.durum}</span></td><td><button class="btn btn-sm btn-red" onclick="delMA(${m.id})">🗑️</button></td></tr>`;}).join('');
+}
+function saveMaas(){
+  const brut=parseFloat(document.getElementById('ma_brut').value)||0;const k=+(brut*0.15).toFixed(2);
+  const obj={personelId:parseInt(document.getElementById('ma_per').value),donem:document.getElementById('ma_don').value,brut,kesinti:k,net:+(brut-k).toFixed(2),durum:document.getElementById('ma_dur').value};
+  if(!obj.donem||!obj.personelId)return;
+  const n=S.get('nMA');const list=maas();list.push({id:n,...obj});S.set('maasOdeme',list);S.set('nMA',n+1);
+  closeModal('maasModal');renderMaas();renderDashboard();
+}
+function delMA(id){S.set('maasOdeme',maas().filter(x=>x.id!=id));renderMaas();}
+
+// FİNANS
+function renderFinans(ara=''){
+  const tur=document.getElementById('finansTurSel').value;
+  const list=[...fin()].sort((a,b)=>b.id-a.id).filter(f=>f.acik.toLowerCase().includes((ara||'').toLowerCase())&&(!tur||f.tur===tur));
+  const gelir=fin().filter(f=>f.tur==='Gelir').reduce((s,x)=>s+x.tutar,0);const gider=fin().filter(f=>f.tur==='Gider').reduce((s,x)=>s+x.tutar,0);
+  document.getElementById('finansStat').innerHTML=`<div style="display:flex;gap:10px;flex-wrap:wrap"><div class="kpi-chip">Gelir: <strong style="color:var(--green)">${tl(gelir)}</strong></div><div class="kpi-chip">Gider: <strong style="color:var(--red)">${tl(gider)}</strong></div><div class="kpi-chip">Net: <strong style="color:${gelir-gider>=0?'var(--green)':'var(--red)'}">${tl(gelir-gider)}</strong></div></div>`;
+  document.getElementById('finansTable').innerHTML=list.map(f=>{const dc=f.tur==='Gelir'?'badge-green':'badge-red';return`<tr><td style="color:var(--muted);font-size:11px">#${f.id}</td><td>${f.tarih}</td><td style="font-weight:500">${f.acik} <span class="badge badge-yellow" style="font-size:9px">NN</span></td><td><span class="badge badge-gray">${f.kat}</span></td><td><span class="badge ${dc}">${f.tur}</span></td><td style="font-weight:600;color:${f.tur==='Gelir'?'var(--green)':'var(--red)'}">${tl(f.tutar)}</td><td><button class="btn btn-sm btn-red" onclick="delFI(${f.id})">🗑️</button></td></tr>`;}).join('');
+}
+function saveFinans(){
+  const obj={acik:document.getElementById('fi_acik').value.trim(),kat:document.getElementById('fi_kat').value,tur:document.getElementById('fi_tur').value,tutar:parseFloat(document.getElementById('fi_tutar').value)||0,tarih:document.getElementById('fi_tar').value};
+  if(!obj.acik||!obj.tutar)return;
+  const n=S.get('nFI');const list=fin();list.push({id:n,...obj});S.set('finans',list);S.set('nFI',n+1);
+  closeModal('finansModal');renderFinans();renderDashboard();
+}
+function delFI(id){S.set('finans',fin().filter(x=>x.id!=id));renderFinans();renderDashboard();}
+
+// ZAM
+function fillZamSel(){document.getElementById('zamSel').innerHTML=mzm().map(m=>`<option value="${m.id}">${m.adi}</option>`).join('');renderZam();}
+function renderZam(){
+  const m=mzm().find(x=>x.id==document.getElementById('zamSel').value);if(!m)return;
+  document.getElementById('zamTable').innerHTML=AYLAR.map((ay,i)=>{
+    const a=+(m.alis*Math.pow(1.05,i)).toFixed(2),sat=+(a*1.20).toFixed(2),art=(((a-m.alis)/m.alis)*100).toFixed(1);
+    const dc=i===0?'badge-blue':i<4?'badge-green':i<8?'badge-yellow':'badge-red';
+    return`<tr><td><strong>${ay}</strong> <span style="color:var(--muted);font-size:11px">${i===0?'(şu an)':'(+'+i+' ay)'}</span></td><td>${tl(a)}</td><td style="font-weight:600;color:var(--blue)">${tl(sat)}</td><td><span class="badge ${dc}">+%${art}</span></td><td><span class="badge ${dc}">${i===0?'Mevcut':i<4?'Normal':i<8?'Dikkat':'Yüksek'}</span></td></tr>`;
+  }).join('');
+}
+
+// ══ ŞEMA DİYAGRAMI ══
+const SCHEMA_DEF=[
+  {name:'malzemeler',icon:'📦',cols:[{n:'id',t:'INT',badges:['pk']},{n:'malzeme_adi',t:'VARCHAR(100)',badges:['nn']},{n:'tedarikci',t:'VARCHAR(100)',badges:[]},{n:'alis_fiyati',t:'DECIMAL(10,2)',badges:['nn']},{n:'stok',t:'INT',badges:['nn']},{n:'min_stok',t:'INT',badges:[]}]},
+  {name:'musteriler',icon:'👥',cols:[{n:'id',t:'INT',badges:['pk']},{n:'ad',t:'VARCHAR(50)',badges:['nn']},{n:'soyad',t:'VARCHAR(50)',badges:[]},{n:'telefon',t:'VARCHAR(20)',badges:[]},{n:'email',t:'VARCHAR(100)',badges:['uq']},{n:'adres',t:'TEXT',badges:[]}]},
+  {name:'tedarikciler',icon:'🚚',cols:[{n:'id',t:'INT',badges:['pk']},{n:'firma',t:'VARCHAR(100)',badges:['nn','uq']},{n:'yetkili',t:'VARCHAR(100)',badges:[]},{n:'telefon',t:'VARCHAR(20)',badges:[]},{n:'sehir',t:'VARCHAR(50)',badges:[]},{n:'vergi_no',t:'VARCHAR(20)',badges:['uq']}]},
+  {name:'siparisler',icon:'🛒',cols:[{n:'id',t:'INT',badges:['pk']},{n:'musteri_id',t:'INT',badges:['fk','nn']},{n:'malzeme_id',t:'INT',badges:['fk','nn']},{n:'adet',t:'INT',badges:['nn']},{n:'birim_fiyat',t:'DECIMAL(10,2)',badges:['nn']},{n:'toplam',t:'DECIMAL(10,2)',badges:[]},{n:'tarih',t:'DATE',badges:[]},{n:'durum',t:'ENUM',badges:[]}]},
+  {name:'stok_hareketleri',icon:'🔄',cols:[{n:'id',t:'INT',badges:['pk']},{n:'malzeme_id',t:'INT',badges:['fk','nn']},{n:'tur',t:'ENUM',badges:['nn']},{n:'miktar',t:'INT',badges:['nn']},{n:'tarih',t:'DATE',badges:[]},{n:'aciklama',t:'TEXT',badges:[]}]},
+  {name:'faturalar',icon:'🧾',cols:[{n:'id',t:'INT',badges:['pk']},{n:'siparis_id',t:'INT',badges:['fk','nn']},{n:'musteri_id',t:'INT',badges:['fk','nn']},{n:'kdv',t:'DECIMAL(10,2)',badges:['nn']},{n:'toplam_kdv',t:'DECIMAL(10,2)',badges:['nn']},{n:'durum',t:'ENUM',badges:[]}]},
+  {name:'is_emirleri',icon:'🏭',cols:[{n:'id',t:'INT',badges:['pk']},{n:'baslik',t:'VARCHAR(200)',badges:['nn']},{n:'musteri_id',t:'INT',badges:['fk']},{n:'personel_id',t:'INT',badges:['fk']},{n:'oncelik',t:'ENUM',badges:['nn']},{n:'durum',t:'ENUM',badges:['nn']},{n:'baslama',t:'DATE',badges:[]},{n:'bitis',t:'DATE',badges:[]}]},
+  {name:'kalite_kontrol',icon:'✅',cols:[{n:'id',t:'INT',badges:['pk']},{n:'is_emri_id',t:'INT',badges:['fk','nn']},{n:'denetci',t:'VARCHAR(100)',badges:['nn']},{n:'puan',t:'INT',badges:['nn']},{n:'sonuc',t:'ENUM',badges:[]},{n:'tarih',t:'DATE',badges:['nn']},{n:'notlar',t:'TEXT',badges:[]}]},
+  {name:'bakim_kayitlari',icon:'🔧',cols:[{n:'id',t:'INT',badges:['pk']},{n:'ekipman',t:'VARCHAR(100)',badges:['nn']},{n:'tur',t:'ENUM',badges:['nn']},{n:'yapan',t:'VARCHAR(100)',badges:[]},{n:'maliyet',t:'DECIMAL(10,2)',badges:[]},{n:'tarih',t:'DATE',badges:['nn']},{n:'sonraki_bakim',t:'DATE',badges:[]},{n:'durum',t:'ENUM',badges:[]}]},
+  {name:'personel',icon:'👤',cols:[{n:'id',t:'INT',badges:['pk']},{n:'ad',t:'VARCHAR(50)',badges:['nn']},{n:'soyad',t:'VARCHAR(50)',badges:[]},{n:'departman',t:'VARCHAR(50)',badges:[]},{n:'pozisyon',t:'VARCHAR(100)',badges:[]},{n:'telefon',t:'VARCHAR(20)',badges:[]},{n:'maas',t:'DECIMAL(10,2)',badges:['nn']},{n:'durum',t:'ENUM',badges:['nn']}]},
+  {name:'araclar',icon:'🚗',cols:[{n:'id',t:'INT',badges:['pk']},{n:'plaka',t:'VARCHAR(20)',badges:['nn','uq']},{n:'marka',t:'VARCHAR(50)',badges:[]},{n:'model',t:'VARCHAR(50)',badges:[]},{n:'yil',t:'INT',badges:[]},{n:'personel_id',t:'INT',badges:['fk']},{n:'durum',t:'ENUM',badges:[]},{n:'son_bakim',t:'DATE',badges:[]}]},
+  {name:'vardiyalar',icon:'🕐',cols:[{n:'id',t:'INT',badges:['pk']},{n:'personel_id',t:'INT',badges:['fk','nn']},{n:'tarih',t:'DATE',badges:['nn']},{n:'tip',t:'ENUM',badges:['nn']},{n:'giris',t:'TIME',badges:[]},{n:'cikis',t:'TIME',badges:[]}]},
+  {name:'maas_odemeler',icon:'💵',cols:[{n:'id',t:'INT',badges:['pk']},{n:'personel_id',t:'INT',badges:['fk','nn']},{n:'donem',t:'VARCHAR(7)',badges:['nn']},{n:'brut',t:'DECIMAL(10,2)',badges:['nn']},{n:'kesinti',t:'DECIMAL(10,2)',badges:[]},{n:'net',t:'DECIMAL(10,2)',badges:['nn']},{n:'durum',t:'ENUM',badges:[]}]},
+  {name:'finans_hareketleri',icon:'💰',cols:[{n:'id',t:'INT',badges:['pk']},{n:'aciklama',t:'VARCHAR(200)',badges:['nn']},{n:'kategori',t:'VARCHAR(50)',badges:[]},{n:'tur',t:'ENUM',badges:['nn']},{n:'tutar',t:'DECIMAL(10,2)',badges:['nn']},{n:'tarih',t:'DATE',badges:['nn']}]},
+];
+
+function renderSchema(){
+  const badgeHtml=(badges)=>badges.map(b=>`<span class="col-badge ${b}">${b.toUpperCase()}</span>`).join('');
+  document.getElementById('schemaDiagram').innerHTML=SCHEMA_DEF.map(t=>`
+    <div class="schema-table">
+      <div class="schema-table-head">${t.icon} ${t.name} <span style="margin-left:auto;opacity:.6;font-size:10px">${t.cols.length} kolon</span></div>
+      <div class="schema-table-body">
+        ${t.cols.map(c=>`<div class="schema-row">${badgeHtml(c.badges)}<span class="col-name">${c.n}</span><span class="col-type">${c.t}</span></div>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+// ══ SQL ══
+function setSql(q){document.getElementById('sqlEditor').value=q;showPage('sql');setTimeout(runSql,100);}
+function runSql(){
+  const q=document.getElementById('sqlEditor').value.trim().toLowerCase().replace(/\s+/g,' ');
+  const out=document.getElementById('sqlResult');
+  try{
+    // Tablo tespiti
+    let rows=[];
+    const getTbl=(name)=>{
+      if(name.includes('malzeme')&&!name.includes('hareket'))return mzm().map(m=>({id:m.id,malzeme_adi:m.adi,tedarikci:m.tedarikci,alis_fiyati:m.alis,satis_fiyati:sF(m.alis),stok:m.stok,min_stok:m.minStok}));
+      if(name.includes('stok_hareket')||name.includes('stok_h'))return shk().map(h=>({id:h.id,malzeme_id:h.malzemeId,tur:h.tur,miktar:h.miktar,tarih:h.tarih,aciklama:h.acik}));
+      if(name.includes('musteri'))return mus().map(m=>({id:m.id,ad:m.ad,soyad:m.soyad,telefon:m.tel,email:m.email,adres:m.adres}));
+      if(name.includes('tedarik'))return ted().map(t=>({id:t.id,firma:t.firma,yetkili:t.yetkili,sehir:t.sehir,vergi_no:t.vergi}));
+      if(name.includes('sipari'))return sip().map(s=>({id:s.id,musteri_id:s.musteriId,malzeme_id:s.malzemeId,adet:s.adet,birim_fiyat:s.birimFiyat,toplam:s.toplam,tarih:s.tarih,durum:s.durum}));
+      if(name.includes('fatura'))return sip().map(s=>({fatura_no:'FTR-'+String(s.id).padStart(4,'0'),siparis_id:s.id,musteri_id:s.musteriId,kdv:+(s.toplam*.2).toFixed(2),toplam_kdv:+(s.toplam*1.2).toFixed(2)}));
+      if(name.includes('is_emir')||name.includes('is_em'))return isE().map(i=>({id:i.id,baslik:i.baslik,musteri_id:i.musteriId,personel_id:i.personelId,oncelik:i.oncelik,durum:i.durum,baslama:i.baslama,bitis:i.bitis}));
+      if(name.includes('kalite'))return kal().map(k=>({id:k.id,is_emri_id:k.isEmriId,denetci:k.denetci,puan:k.puan,sonuc:k.sonuc,tarih:k.tarih}));
+      if(name.includes('bakim'))return bak().map(b=>({id:b.id,ekipman:b.ekipman,tur:b.tur,yapan:b.yapan,maliyet:b.maliyet,tarih:b.tarih,durum:b.durum}));
+      if(name.includes('personel'))return per().map(p=>({id:p.id,ad:p.ad,soyad:p.soyad,departman:p.dep,pozisyon:p.poz,maas:p.maas,durum:p.durum}));
+      if(name.includes('arac'))return arc().map(a=>({id:a.id,plaka:a.plaka,marka:a.marka,model:a.model,yil:a.yil,personel_id:a.personelId,durum:a.durum}));
+      if(name.includes('vardiy'))return vrd().map(v=>({id:v.id,personel_id:v.personelId,tarih:v.tarih,tip:v.tip,giris:v.giris,cikis:v.cikis}));
+      if(name.includes('maas'))return maas().map(m=>({id:m.id,personel_id:m.personelId,donem:m.donem,brut:m.brut,kesinti:m.kesinti,net:m.net,durum:m.durum}));
+      if(name.includes('finans'))return fin().map(f=>({id:f.id,aciklama:f.acik,kategori:f.kat,tur:f.tur,tutar:f.tutar,tarih:f.tarih}));
+      return null;
+    };
+
+    // JOIN desteği
+    if(q.includes('join')){
+      const fromMatch=q.match(/from\s+(\w+)\s+(\w+)?\s*join\s+(\w+)\s+(\w+)?\s+on\s+([\w.]+)\s*=\s*([\w.]+)/);
+      if(fromMatch){
+        const t1=fromMatch[1],a1=fromMatch[2]||t1;const t2=fromMatch[3],a2=fromMatch[4]||t2;
+        const k1=fromMatch[5].split('.')[1],k2=fromMatch[6].split('.')[1];
+        const d1=getTbl(t1),d2=getTbl(t2);
+        if(d1&&d2){
+          rows=d1.map(r1=>{const r2=d2.find(r=>r[k2]===r1[k1])||{};return{...r1,...r2};});
+        }
+      }
+    } else {
+      const fromM=q.match(/from\s+(\w+)/);if(fromM)rows=getTbl(fromM[1])||[];
+    }
+
+    // WHERE
+    const whereM=q.match(/where\s+(\w+)\s*(<=|>=|=|<|>)\s*(\w+)/);
+    if(whereM&&rows.length){
+      const[,col,op,val]=whereM;
+      rows=rows.filter(r=>{const rv=r[col],v=isNaN(val)?val:+val;if(op==='<=')return rv<=v;if(op==='>=')return rv>=v;if(op==='=')return rv==v;if(op==='<')return rv<v;if(op==='>') return rv>v;return true;});
+    }
+
+    // GROUP BY
+    if(q.includes('group by')){
+      const gbM=q.match(/group by\s+([\w.]+)/);if(gbM){
+        const gk=gbM[1].split('.').pop();const grouped={};
+        rows.forEach(r=>{const k=r[gk];if(!grouped[k])grouped[k]={[gk]:k};
+          Object.keys(r).forEach(rk=>{if(rk!==gk&&typeof r[rk]==='number'){if(!grouped[k][rk+'_sum'])grouped[k][rk+'_sum']=0;grouped[k][rk+'_sum']+=r[rk];}});
+        });
+        rows=Object.values(grouped);
+      }
+    }
+
+    // ORDER BY
+    const orderM=q.match(/order by\s+(\w+)(\s+desc)?/);
+    if(orderM&&rows.length){const col=orderM[1],desc=!!orderM[2];rows=rows.slice().sort((a,b)=>desc?(b[col]>a[col]?1:-1):(a[col]>b[col]?1:-1));}
+
+    // LIMIT
+    const limitM=q.match(/limit\s+(\d+)/);if(limitM)rows=rows.slice(0,parseInt(limitM[1]));
+
+    out.textContent=rows.length?fmtTable(rows):'(Sonuç yok)';
+  }catch(e){out.textContent='HATA: '+e.message;}
+}
+
+function fmtTable(rows){
+  if(!rows.length)return'(Sonuç yok)';
+  const keys=Object.keys(rows[0]);const ws=keys.map(k=>Math.max(k.length,...rows.map(r=>String(r[k]??'').length)));
+  const line='+-'+ws.map(w=>'-'.repeat(w)).join('-+-')+'-+';
+  const head='| '+keys.map((k,i)=>k.padEnd(ws[i])).join(' | ')+' |';
+  const data=rows.map(r=>'| '+keys.map((k,i)=>String(r[k]??'').padEnd(ws[i])).join(' | ')+' |');
+  return[line,head,line,...data,line,`\n${rows.length} satır döndü.`].join('\n');
+}
+
+// FOTO
+function triggerUpload(id){document.getElementById('_uploadTargetId').dataset.id=id;document.getElementById('photoFileInput').click();}
+function handlePhotoUpload(e){const file=e.target.files[0];if(!file)return;const id=parseInt(document.getElementById('_uploadTargetId').dataset.id);const r=new FileReader();r.onload=ev=>{photoStore[id]=ev.target.result;renderStok();};r.readAsDataURL(file);e.target.value='';}
+
+// MODAL
+function openModal(id){
+  document.getElementById(id).classList.add('open');
+  if(id==='malzemeModal'){document.getElementById('mId').value='';['m_adi','m_ted','m_alis','m_satis','m_stok','m_min'].forEach(x=>document.getElementById(x).value='');}
+  if(id==='stokHareketModal'){document.getElementById('sh_mal').innerHTML=mzm().map(m=>`<option value="${m.id}">${m.adi}</option>`).join('');document.getElementById('sh_tar').value=today();document.getElementById('sh_mik').value=1;document.getElementById('sh_acik').value='';}
+  if(id==='tedarikciModal'){document.getElementById('tId').value='';['t_firma','t_yetkili','t_tel','t_email','t_sehir','t_vergi'].forEach(x=>document.getElementById(x).value='');}
+  if(id==='musteriModal'){document.getElementById('muId').value='';['mu_ad','mu_soyad','mu_tel','mu_email','mu_adres'].forEach(x=>document.getElementById(x).value='');}
+  if(id==='siparisModal'){fillSipSel();document.getElementById('s_tar').value=today();document.getElementById('s_adet').value=1;calcSip();}
+  if(id==='isEmriModal'){document.getElementById('ieId').value='';fillIsPerMus();['ie_baslik','ie_not'].forEach(x=>document.getElementById(x).value='');document.getElementById('ie_bas').value=today();document.getElementById('ie_bit').value=today();}
+  if(id==='vardiyaModal'){document.getElementById('va_per').innerHTML=per().map(p=>`<option value="${p.id}">${p.ad} ${p.soyad}</option>`).join('');document.getElementById('va_tar').value=today();}
+  if(id==='kaliteModal'){document.getElementById('kaId').value='';fillKaliteIE();['ka_den','ka_puan','ka_sonuc','ka_not'].forEach(x=>document.getElementById(x).value='');document.getElementById('ka_tar').value=today();}
+  if(id==='bakimModal'){document.getElementById('baId').value='';['ba_ekip','ba_yapan','ba_mal'].forEach(x=>document.getElementById(x).value='');document.getElementById('ba_tar').value=today();document.getElementById('ba_son').value='';}
+  if(id==='personelModal'){document.getElementById('perId').value='';['per_ad','per_soyad','per_poz','per_tel','per_maas'].forEach(x=>document.getElementById(x).value='');document.getElementById('per_giris').value=today();}
+  if(id==='aracModal'){document.getElementById('arId').value='';document.getElementById('ar_per').innerHTML=`<option value="">— Atanmadı —</option>`+per().map(p=>`<option value="${p.id}">${p.ad} ${p.soyad}</option>`).join('');['ar_plaka','ar_marka','ar_model','ar_yil','ar_bakim'].forEach(x=>document.getElementById(x).value='');}
+  if(id==='maasModal'){fillMaasPer();['ma_don','ma_brut','ma_kes','ma_net'].forEach(x=>document.getElementById(x).value='');}
+  if(id==='finansModal'){document.getElementById('fiId').value='';['fi_acik','fi_tutar'].forEach(x=>document.getElementById(x).value='');document.getElementById('fi_tar').value=today();}
+}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open');}));
+
+// KPI CHIP style
+const style=document.createElement('style');style.textContent='.kpi-chip{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:12px;color:var(--text);}';document.head.appendChild(style);
+</script>
+</body>
+</html>
